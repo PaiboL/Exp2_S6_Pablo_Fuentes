@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "Citas Medicas CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Citas",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/citas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "citas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Cita por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/citas/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "citas",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Disponibilidad",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/citas/disponibilidad?especialidad=Medicina%20General&fecha=2026-04-20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "citas",
+            "disponibilidad"
+          ],
+          "query": [
+            {
+              "key": "especialidad",
+              "value": "Medicina General"
+            },
+            {
+              "key": "fecha",
+              "value": "2026-04-20"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST Crear Cita",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paciente\": \"Pablo Fuentes\",\n  \"especialidad\": \"Medicina General\",\n  \"medico\": \"Dr. Lopez\",\n  \"fecha\": \"2026-04-20\",\n  \"hora\": \"15:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/citas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "citas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT Actualizar Cita",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paciente\": \"Pablo Fuentes\",\n  \"especialidad\": \"Medicina General\",\n  \"medico\": \"Dr. Lopez\",\n  \"fecha\": \"2026-04-20\",\n  \"hora\": \"16:00\",\n  \"estado\": \"REPROGRAMADA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/citas/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "citas",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE Cita",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8081/citas/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "citas",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}

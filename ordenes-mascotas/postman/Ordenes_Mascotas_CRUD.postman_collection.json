@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Ordenes Mascotas CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Ordenes",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/ordenes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ordenes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Orden por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/ordenes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ordenes",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Estado Orden",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/ordenes/estado/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ordenes",
+            "estado",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST Crear Orden",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": \"Pablo Fuentes\",\n  \"mascota\": \"Perro\",\n  \"producto\": \"Correa Reflectante\",\n  \"cantidad\": 2,\n  \"montoTotal\": 21980,\n  \"fechaOrden\": \"2026-04-20\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/ordenes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ordenes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT Actualizar Orden",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": \"Pablo Fuentes\",\n  \"mascota\": \"Perro\",\n  \"producto\": \"Correa Reflectante XL\",\n  \"cantidad\": 3,\n  \"montoTotal\": 32970,\n  \"estado\": \"PAGADA\",\n  \"fechaOrden\": \"2026-04-20\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/ordenes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ordenes",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE Orden",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8080/ordenes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ordenes",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}
