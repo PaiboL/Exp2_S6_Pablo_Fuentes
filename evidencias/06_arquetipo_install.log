@@ -1,0 +1,145 @@
+Comando: mvn -B -ntp clean install -Dmaven.compiler.release= -Dmaven.compiler.source=21 -Dmaven.compiler.target=21
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< cl.duoc.biblioteca:biblioteca-archetype >---------------
+[INFO] Building Arquetipo Biblioteca - Semana 4 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------[ maven-archetype ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ biblioteca-archetype ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ biblioteca-archetype ---
+[INFO] Copying 23 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ biblioteca-archetype ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- archetype:3.4.1:jar (default-jar) @ biblioteca-archetype ---
+[INFO] Building archetype jar: /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/biblioteca-archetype-1.0.0.jar
+[INFO] Building jar: /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/biblioteca-archetype-1.0.0.jar
+[INFO] 
+[INFO] --- archetype:3.4.1:integration-test (default-integration-test) @ biblioteca-archetype ---
+[INFO] Processing Archetype IT project: basic
+[INFO] ----------------------------------------------------------------------------
+[INFO] Using following parameters for creating project from Archetype: biblioteca-archetype:1.0.0
+[INFO] ----------------------------------------------------------------------------
+[INFO] Parameter: groupId, Value: cl.duoc.validacion
+[INFO] Parameter: artifactId, Value: biblioteca-prueba
+[INFO] Parameter: version, Value: 1.0.0
+[INFO] Parameter: package, Value: cl.duoc.validacion.prueba
+[INFO] Parameter: packageInPathFormat, Value: cl/duoc/validacion/prueba
+[INFO] Parameter: package, Value: cl.duoc.validacion.prueba
+[INFO] Parameter: groupId, Value: cl.duoc.validacion
+[INFO] Parameter: artifactId, Value: biblioteca-prueba
+[INFO] Parameter: version, Value: 1.0.0
+[INFO] Project created from Archetype in dir: /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/test-classes/projects/basic/project/biblioteca-prueba
+[INFO] Invoking post-archetype-generation goals: verify
+[INFO] [INFO] Error stacktraces are turned on.
+[INFO] [INFO] Scanning for projects...
+[INFO] [INFO] 
+[INFO] [INFO] ----------------< cl.duoc.validacion:biblioteca-prueba >----------------
+[INFO] [INFO] Building biblioteca-prueba 1.0.0
+[INFO] [INFO]   from pom.xml
+[INFO] [INFO] --------------------------------[ jar ]---------------------------------
+[INFO] [INFO] 
+[INFO] [INFO] --- resources:3.3.1:resources (default-resources) @ biblioteca-prueba ---
+[INFO] [INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] [INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] [INFO] 
+[INFO] [INFO] --- compiler:3.14.1:compile (default-compile) @ biblioteca-prueba ---
+[INFO] [INFO] Recompiling the module because of changed source code.
+[INFO] [INFO] Compiling 9 source files with javac [debug parameters target 21] to target/classes
+[INFO] [INFO] 
+[INFO] [INFO] --- resources:3.3.1:testResources (default-testResources) @ biblioteca-prueba ---
+[INFO] [INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] [INFO] 
+[INFO] [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ biblioteca-prueba ---
+[INFO] [INFO] Recompiling the module because of changed dependency.
+[INFO] [INFO] Compiling 3 source files with javac [debug parameters target 21] to target/test-classes
+[INFO] [INFO] 
+[INFO] [INFO] --- surefire:3.5.4:test (default-test) @ biblioteca-prueba ---
+[INFO] [INFO] Surefire report directory: /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/test-classes/projects/basic/project/biblioteca-prueba/target/surefire-reports
+[INFO] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] [INFO] 
+[INFO] [INFO] -------------------------------------------------------
+[INFO] [INFO]  T E S T S
+[INFO] [INFO] -------------------------------------------------------
+[INFO] [INFO] Running cl.duoc.validacion.prueba.BibliotecaApiTest
+[INFO] 10:22:30.740 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cl.duoc.validacion.prueba.BibliotecaApiTest]: BibliotecaApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[INFO] 10:22:30.812 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.duoc.validacion.prueba.BibliotecaApplication for test class cl.duoc.validacion.prueba.BibliotecaApiTest
+[INFO] 
+[INFO]   .   ____          _            __ _ _
+[INFO]  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[INFO] ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[INFO]  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[INFO]   '  |____| .__|_| |_|_| |_\__, | / / / /
+[INFO]  =========|_|==============|___/=/_/_/_/
+[INFO] 
+[INFO]  :: Spring Boot ::                (v3.5.7)
+[INFO] 
+[INFO] 2026-11-30T10:22:31.118-03:00  INFO 148 --- [biblioteca-prueba] [           main] c.d.validacion.prueba.BibliotecaApiTest  : Starting BibliotecaApiTest using Java 21.0.13.1 with PID 148 (started by agent in /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/test-classes/projects/basic/project/biblioteca-prueba)
+[INFO] 2026-11-30T10:22:31.119-03:00  INFO 148 --- [biblioteca-prueba] [           main] c.d.validacion.prueba.BibliotecaApiTest  : The following 1 profile is active: "demo"
+[INFO] 2026-11-30T10:22:31.519-03:00  INFO 148 --- [biblioteca-prueba] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[INFO] 2026-11-30T10:22:31.548-03:00  INFO 148 --- [biblioteca-prueba] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 1 JPA repository interface.
+[INFO] 2026-11-30T10:22:31.741-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+[INFO] 2026-11-30T10:22:31.769-03:00  INFO 148 --- [biblioteca-prueba] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+[INFO] 2026-11-30T10:22:31.783-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+[INFO] 2026-11-30T10:22:31.965-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+[INFO] 2026-11-30T10:22:31.985-03:00  INFO 148 --- [biblioteca-prueba] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+[INFO] 2026-11-30T10:22:32.166-03:00  INFO 148 --- [biblioteca-prueba] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:biblioteca user=SA
+[INFO] 2026-11-30T10:22:32.167-03:00  INFO 148 --- [biblioteca-prueba] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[INFO] 2026-11-30T10:22:32.197-03:00  INFO 148 --- [biblioteca-prueba] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+[INFO] 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+[INFO] 	Database driver: undefined/unknown
+[INFO] 	Database version: 2.3.232
+[INFO] 	Autocommit mode: undefined/unknown
+[INFO] 	Isolation level: undefined/unknown
+[INFO] 	Minimum pool size: undefined/unknown
+[INFO] 	Maximum pool size: undefined/unknown
+[INFO] 2026-11-30T10:22:32.613-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[INFO] 2026-11-30T10:22:32.634-03:00  INFO 148 --- [biblioteca-prueba] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[INFO] 2026-11-30T10:22:33.031-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+[INFO] 2026-11-30T10:22:33.031-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+[INFO] 2026-11-30T10:22:33.032-03:00  INFO 148 --- [biblioteca-prueba] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] 2026-11-30T10:22:33.046-03:00  INFO 148 --- [biblioteca-prueba] [           main] c.d.validacion.prueba.BibliotecaApiTest  : Started BibliotecaApiTest in 2.132 seconds (process running for 2.736)
+[INFO] Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+[INFO] [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.55 s -- in cl.duoc.validacion.prueba.BibliotecaApiTest
+[INFO] [INFO] Running cl.duoc.validacion.prueba.ApiErrorBuilderTest
+[INFO] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in cl.duoc.validacion.prueba.ApiErrorBuilderTest
+[INFO] [INFO] Running cl.duoc.validacion.prueba.ContratoErrorTest
+[INFO] 2026-11-30T10:22:44.214-03:00  INFO 148 --- [biblioteca-prueba] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.duoc.validacion.prueba.ContratoErrorTest]: ContratoErrorTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[INFO] 2026-11-30T10:22:44.216-03:00  INFO 148 --- [biblioteca-prueba] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.duoc.validacion.prueba.BibliotecaApplication for test class cl.duoc.validacion.prueba.ContratoErrorTest
+[INFO] 2026-11-30T10:22:44.227-03:00  WARN 148 --- [biblioteca-prueba] [           main] o.s.web.servlet.PageNotFound             : Request method 'PATCH' is not supported
+[INFO] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in cl.duoc.validacion.prueba.ContratoErrorTest
+[INFO] [INFO] 
+[INFO] [INFO] Results:
+[INFO] [INFO] 
+[INFO] [INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] [INFO] 
+[INFO] [INFO] 
+[INFO] [INFO] --- jar:3.4.2:jar (default-jar) @ biblioteca-prueba ---
+[INFO] [INFO] Building jar: /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/test-classes/projects/basic/project/biblioteca-prueba/target/biblioteca-prueba-1.0.0.jar
+[INFO] [INFO] 
+[INFO] [INFO] --- spring-boot:3.5.7:repackage (repackage) @ biblioteca-prueba ---
+[INFO] [INFO] Replacing main artifact /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/test-classes/projects/basic/project/biblioteca-prueba/target/biblioteca-prueba-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] [INFO] The original artifact has been renamed to /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/test-classes/projects/basic/project/biblioteca-prueba/target/biblioteca-prueba-1.0.0.jar.original
+[INFO] [INFO] ------------------------------------------------------------------------
+[INFO] [INFO] BUILD SUCCESS
+[INFO] [INFO] ------------------------------------------------------------------------
+[INFO] [INFO] Total time:  15.855 s
+[INFO] [INFO] Finished at: 2026-11-30T10:22:44-03:00
+[INFO] [INFO] ------------------------------------------------------------------------
+[INFO] Post-archetype-generation invoker exit code: 0
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ biblioteca-archetype ---
+[INFO] Installing /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/pom.xml to /home/agent/.m2/repository/cl/duoc/biblioteca/biblioteca-archetype/1.0.0/biblioteca-archetype-1.0.0.pom
+[INFO] Installing /workspace/scratch/466cd3ba77a9/Exp3_S6_Pablo_Fuentes/biblioteca-archetype/target/biblioteca-archetype-1.0.0.jar to /home/agent/.m2/repository/cl/duoc/biblioteca/biblioteca-archetype/1.0.0/biblioteca-archetype-1.0.0.jar
+[INFO] 
+[INFO] --- archetype:3.4.1:update-local-catalog (default-update-local-catalog) @ biblioteca-archetype ---
+[INFO] Updated local archetypes catalog /home/agent/.m2/repository/archetype-catalog.xml
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  34.917 s
+[INFO] Finished at: 2026-11-30T10:22:45-03:00
+[INFO] ------------------------------------------------------------------------

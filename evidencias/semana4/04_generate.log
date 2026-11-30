@@ -1,0 +1,34 @@
+Comando: mvn -B -ntp org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate -DarchetypeGroupId=cl.duoc.biblioteca -DarchetypeArtifactId=biblioteca-archetype -DarchetypeVersion=1.0.0 -DgroupId=cl.duoc.biblioteca.generada -DartifactId=ms-biblioteca -Dversion=1.0.0 -Dpackage=cl.duoc.biblioteca.generada -DarchetypeCatalog=local -DinteractiveMode=false -Dmaven.compiler.release= -Dmaven.compiler.source=21 -Dmaven.compiler.target=21
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< org.apache.maven:standalone-pom >-------------------
+[INFO] Building Maven Stub Project (No POM) 1
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> archetype:3.4.1:generate (default-cli) > generate-sources @ standalone-pom >>>
+[INFO] 
+[INFO] <<< archetype:3.4.1:generate (default-cli) < generate-sources @ standalone-pom <<<
+[INFO] 
+[INFO] 
+[INFO] --- archetype:3.4.1:generate (default-cli) @ standalone-pom ---
+[INFO] Generating project in Batch mode
+[INFO] Archetype repository not defined. Using the one from [cl.duoc.biblioteca:biblioteca-archetype:1.0.0] found in catalog local
+[INFO] ----------------------------------------------------------------------------
+[INFO] Using following parameters for creating project from Archetype: biblioteca-archetype:1.0.0
+[INFO] ----------------------------------------------------------------------------
+[INFO] Parameter: groupId, Value: cl.duoc.biblioteca.generada
+[INFO] Parameter: artifactId, Value: ms-biblioteca
+[INFO] Parameter: version, Value: 1.0.0
+[INFO] Parameter: package, Value: cl.duoc.biblioteca.generada
+[INFO] Parameter: packageInPathFormat, Value: cl/duoc/biblioteca/generada
+[INFO] Parameter: package, Value: cl.duoc.biblioteca.generada
+[INFO] Parameter: groupId, Value: cl.duoc.biblioteca.generada
+[INFO] Parameter: artifactId, Value: ms-biblioteca
+[INFO] Parameter: version, Value: 1.0.0
+[INFO] Project created from Archetype in dir: /workspace/scratch/466cd3ba77a9/Formativa_DSY2205_S4/ms-biblioteca
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.561 s
+[INFO] Finished at: 2026-11-16T13:16:39-03:00
+[INFO] ------------------------------------------------------------------------

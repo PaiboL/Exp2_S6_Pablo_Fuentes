@@ -1,0 +1,422 @@
+{
+  "info": {
+    "name": "Biblioteca S6 - Integración CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ejecutar en orden. Crea, verifica, modifica y elimina solamente su libro de prueba. El perfil de BD se configura al iniciar Spring Boot, no desde Postman. Evidencia automática incluida: H2/demo; Oracle requiere ejecución independiente."
+  },
+  "variable": [
+    {
+      "key": "libroId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Estado del microservicio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/estado"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Servicio generado\",()=>pm.expect(pm.response.json().servicio).to.eql(\"ms-biblioteca\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 GET catálogo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Catálogo es una lista\",()=>pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 POST registrar libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/libros",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"ID y atributos\",()=>{ const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\").and.above(0); pm.expect(b).to.have.all.keys(\"id\",\"titulo\",\"autor\",\"anioPublicacion\",\"genero\"); });",
+              "pm.test(\"Location\",()=>pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/libros/\"+pm.response.json().id));",
+              "if(pm.response.code===201) pm.collectionVariables.set(\"libroId\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 GET por ID creado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Datos persistidos\",()=>{const b=pm.response.json();pm.expect(b.titulo).to.eql(\"Biblioteca S4 - prueba Postman\");pm.expect(b.anioPublicacion).to.eql(2020);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 PUT modificar libro",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Biblioteca S4 - actualizado\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2021, \"genero\": \"Ensayo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ID conservado\",()=>pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"libroId\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 GET comprueba actualización",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cambio persistido\",()=>{const b=pm.response.json();pm.expect(b.titulo).to.eql(\"Biblioteca S4 - actualizado\");pm.expect(b.anioPublicacion).to.eql(2021);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 POST rechaza campos vacíos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/libros",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });",
+              "pm.test(\"Detalle de validación\",()=>pm.expect(pm.response.json().detalles).to.have.property(\"titulo\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 POST rechaza año futuro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/libros",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 9999, \"genero\": \"Ensayo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 POST rechaza año decimal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/libros",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020.5, \"genero\": \"Ensayo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 GET rechaza ID inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 GET rechaza ID cero",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/0"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 PATCH conserva estado 405",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 DELETE libro creado",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Sin contenido\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 GET confirma eliminación",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 PUT inexistente",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 DELETE inexistente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/libros/{{libroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Override opcional de compose.oracle.yaml si tu instancia requiere wallet.
+services:
+  backend:
+    volumes:
+      - ./wallet:/opt/oracle/wallet:ro

@@ -1,0 +1,23 @@
+# Alternativa con Oracle existente. Este archivo se usa solo, no como override.
+name: biblioteca-s6-oracle
+services:
+  backend:
+    build: ./ms-biblioteca
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+      DB_URL: ${DB_URL:?Configura la URL JDBC de Oracle}
+      DB_USER: ${DB_USER:?Configura el usuario Oracle}
+      DB_PASSWORD: ${DB_PASSWORD:?Configura la clave Oracle}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

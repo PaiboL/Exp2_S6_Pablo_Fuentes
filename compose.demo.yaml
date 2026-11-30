@@ -1,0 +1,19 @@
+name: biblioteca-s6-demo
+services:
+  backend:
+    build: ./ms-biblioteca
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

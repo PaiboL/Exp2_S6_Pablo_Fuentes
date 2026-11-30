@@ -1,0 +1,23 @@
+**/target/
+**/.env
+**/Wallet*/
+**/*.jks
+**/*.p12
+**/*.sso
+**/node_modules/
+repositorio.bundle
+reproduccion/
+**/__pycache__/
+*.pyc
+
+**/dist/
+**/.angular/
+wallet/
+.env.*
+!.env.example
+!.env.oracle.example
+historial-desarrollo.bundle
+.qa/
+
+# Dependencias locales, incluidos enlaces simbólicos
+node_modules

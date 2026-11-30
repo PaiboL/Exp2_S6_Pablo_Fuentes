@@ -1,0 +1,1 @@
+JAR real producido por Maven durante clean install. El proyecto fuente instalable está en ../biblioteca-archetype. Para instalar con su catálogo y ejecutar las pruebas, utiliza ese proyecto y los comandos del LEEME principal. No incluye credenciales.

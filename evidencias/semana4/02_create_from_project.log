@@ -1,0 +1,60 @@
+Comando: mvn -B -ntp org.apache.maven.plugins:maven-archetype-plugin:3.4.1:create-from-project -DpackageName=cl.duoc.biblioteca.base -Darchetype.keepParent=true -Darchetype.postPhase=package -Dmaven.compiler.release= -Dmaven.compiler.source=21 -Dmaven.compiler.target=21
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< cl.duoc.biblioteca:base-biblioteca >-----------------
+[INFO] Building base-biblioteca 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> archetype:3.4.1:create-from-project (default-cli) > generate-sources @ base-biblioteca >>>
+[INFO] 
+[INFO] <<< archetype:3.4.1:create-from-project (default-cli) < generate-sources @ base-biblioteca <<<
+[INFO] 
+[INFO] 
+[INFO] --- archetype:3.4.1:create-from-project (default-cli) @ base-biblioteca ---
+[INFO] Setting default groupId: cl.duoc.biblioteca
+[INFO] Setting default artifactId: base-biblioteca
+[INFO] Setting default version: 1.0.0
+[INFO] Setting default package: cl.duoc.biblioteca.base
+[WARN] Maven will be executed in interactive mode, but no input stream has been configured for this MavenInvoker instance.
+[INFO] Scanning for projects...
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/archetype/archetype-packaging/3.4.1/archetype-packaging-3.4.1.pom
+Progress (1): 850 B
+Progress (1): 1.6 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/archetype/archetype-packaging/3.4.1/archetype-packaging-3.4.1.pom (1.6 kB at 279 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/archetype/archetype-packaging/3.4.1/archetype-packaging-3.4.1.jar
+Progress (1): 7.4/7.8 kB
+Progress (1): 7.8 kB    
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/archetype/archetype-packaging/3.4.1/archetype-packaging-3.4.1.jar (7.8 kB at 237 kB/s)
+[INFO] 
+[INFO] ------------< cl.duoc.biblioteca:base-biblioteca-archetype >------------
+[INFO] Building base-biblioteca-archetype 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------[ maven-archetype ]---------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ base-biblioteca-archetype ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 22 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ base-biblioteca-archetype ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- archetype:3.4.1:jar (default-jar) @ base-biblioteca-archetype ---
+[INFO] Building archetype jar: /workspace/scratch/466cd3ba77a9/Formativa_DSY2205_S4/base-biblioteca/target/generated-sources/archetype/target/base-biblioteca-archetype-1.0.0.jar
+[INFO] Building jar: /workspace/scratch/466cd3ba77a9/Formativa_DSY2205_S4/base-biblioteca/target/generated-sources/archetype/target/base-biblioteca-archetype-1.0.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.562 s
+[INFO] Finished at: 2026-11-16T13:09:30-03:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Archetype project created in /workspace/scratch/466cd3ba77a9/Formativa_DSY2205_S4/base-biblioteca/target/generated-sources/archetype
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.307 s
+[INFO] Finished at: 2026-11-16T13:09:30-03:00
+[INFO] ------------------------------------------------------------------------

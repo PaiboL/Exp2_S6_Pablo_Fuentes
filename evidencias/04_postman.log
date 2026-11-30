@@ -1,0 +1,107 @@
+(node:56) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Biblioteca S6 - Integración CRUD
+
+→ 01 Estado del microservicio
+  GET http://127.0.0.1:4200/api/estado [200 OK, 183B, 28ms]
+  ✓  HTTP 200
+  ✓  Servicio generado
+
+→ 02 GET catálogo
+  GET http://127.0.0.1:4200/api/libros [200 OK, 470B, 164ms]
+  ✓  HTTP 200
+  ✓  Catálogo es una lista
+
+→ 03 POST registrar libro
+  POST http://127.0.0.1:4200/api/libros [201 Created, 278B, 89ms]
+  ✓  HTTP 201
+  ✓  ID y atributos
+  ✓  Location
+
+→ 04 GET por ID creado
+  GET http://127.0.0.1:4200/api/libros/100 [200 OK, 246B, 14ms]
+  ✓  HTTP 200
+  ✓  Datos persistidos
+
+→ 05 PUT modificar libro
+  PUT http://127.0.0.1:4200/api/libros/100 [200 OK, 243B, 17ms]
+  ✓  HTTP 200
+  ✓  ID conservado
+
+→ 06 GET comprueba actualización
+  GET http://127.0.0.1:4200/api/libros/100 [200 OK, 243B, 7ms]
+  ✓  HTTP 200
+  ✓  Cambio persistido
+
+→ 07 POST rechaza campos vacíos
+  POST http://127.0.0.1:4200/api/libros [400 Bad Request, 415B, 21ms]
+  ✓  HTTP 400
+  ✓  Contrato de error Builder
+  ✓  Detalle de validación
+
+→ 08 POST rechaza año futuro
+  POST http://127.0.0.1:4200/api/libros [400 Bad Request, 292B, 9ms]
+  ✓  HTTP 400
+  ✓  Contrato de error Builder
+
+→ 09 POST rechaza año decimal
+  POST http://127.0.0.1:4200/api/libros [400 Bad Request, 325B, 9ms]
+  ✓  HTTP 400
+  ✓  Contrato de error Builder
+
+→ 10 GET rechaza ID inválido
+  GET http://127.0.0.1:4200/api/libros/abc [400 Bad Request, 329B, 8ms]
+  ✓  HTTP 400
+  ✓  Contrato de error Builder
+
+→ 11 GET rechaza ID cero
+  GET http://127.0.0.1:4200/api/libros/0 [400 Bad Request, 296B, 8ms]
+  ✓  HTTP 400
+  ✓  Contrato de error Builder
+
+→ 12 PATCH conserva estado 405
+  PATCH http://127.0.0.1:4200/api/libros/100 [405 Method Not Allowed, 343B, 10ms]
+  ✓  HTTP 405
+  ✓  Contrato de error Builder
+
+→ 13 DELETE libro creado
+  DELETE http://127.0.0.1:4200/api/libros/100 [204 No Content, 103B, 12ms]
+  ✓  HTTP 204
+  ✓  Sin contenido
+
+→ 14 GET confirma eliminación
+  GET http://127.0.0.1:4200/api/libros/100 [404 Not Found, 284B, 9ms]
+  ✓  HTTP 404
+  ✓  Contrato de error Builder
+
+→ 15 PUT inexistente
+  PUT http://127.0.0.1:4200/api/libros/100 [404 Not Found, 284B, 8ms]
+  ✓  HTTP 404
+  ✓  Contrato de error Builder
+
+→ 16 DELETE inexistente
+  DELETE http://127.0.0.1:4200/api/libros/100 [404 Not Found, 284B, 5ms]
+  ✓  HTTP 404
+  ✓  Contrato de error Builder
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                16 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                16 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                34 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 644ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 2.5kB (approx)                            │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 26ms [min: 5ms, max: 164ms, s.d.: 40ms] │
+└────────────────────────────────────────────────────────────────┘

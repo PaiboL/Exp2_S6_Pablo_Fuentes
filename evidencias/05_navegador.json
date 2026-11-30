@@ -1,0 +1,71 @@
+{
+  "entorno": "Spring Boot S4 + Angular S3; H2/demo, proxy HTTP Python de prueba; sin Docker ni Oracle",
+  "checks": [
+    "GET catálogo desde Angular y API real",
+    "Interfaz sin desborde horizontal a 375 px",
+    "Interfaz sin desborde horizontal a 768 px",
+    "Interfaz sin desborde horizontal a 1280 px",
+    "Formulario inválido bloquea el envío",
+    "POST 201 y registro recuperado del backend después de recargar",
+    "GET por ID presenta los atributos en el detalle",
+    "PUT 200 y cambio recuperado después de recargar",
+    "Cancelar eliminación conserva el registro",
+    "DELETE 204 elimina en interfaz y API; consulta posterior 404",
+    "La interfaz informa el 404 del backend",
+    "Error de conexión y recuperación al reintentar",
+    "Sin errores JavaScript no controlados"
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/libros",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/libros",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/libros",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/libros/101",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/libros/101",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/libros/101",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/libros",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/libros/101",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/libros/101",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/libros",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

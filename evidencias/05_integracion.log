@@ -1,0 +1,15 @@
+Spring Boot iniciado con H2; readiness incluye conexión a base de datos.
+Postman aprobado a través del proxy de integración.
+OK GET catálogo desde Angular y API real
+OK Interfaz sin desborde horizontal a 375 px
+OK Interfaz sin desborde horizontal a 768 px
+OK Interfaz sin desborde horizontal a 1280 px
+OK Formulario inválido bloquea el envío
+OK POST 201 y registro recuperado del backend después de recargar
+OK GET por ID presenta los atributos en el detalle
+OK PUT 200 y cambio recuperado después de recargar
+OK Cancelar eliminación conserva el registro
+OK DELETE 204 elimina en interfaz y API; consulta posterior 404
+OK La interfaz informa el 404 del backend
+OK Error de conexión y recuperación al reintentar
+OK Sin errores JavaScript no controlados

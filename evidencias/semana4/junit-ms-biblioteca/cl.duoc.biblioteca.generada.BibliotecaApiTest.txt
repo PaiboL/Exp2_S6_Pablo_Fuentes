@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: cl.duoc.biblioteca.generada.BibliotecaApiTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.44 s -- in cl.duoc.biblioteca.generada.BibliotecaApiTest

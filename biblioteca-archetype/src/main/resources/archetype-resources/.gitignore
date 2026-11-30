@@ -1,0 +1,9 @@
+target/
+.env
+.idea/
+.vscode/
+*.log
+Wallet*/
+*.jks
+*.p12
+*.sso

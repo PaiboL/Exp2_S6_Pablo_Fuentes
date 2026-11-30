@@ -1,0 +1,11 @@
+{
+  "java_tests": 18,
+  "angular_tests": 8,
+  "postman_requests": 16,
+  "postman_assertions": 34,
+  "browser_checks": 13,
+  "docker": "No ejecutado; revisión estática YAML y shell",
+  "oracle": "No ejecutado; configuración y verificador incluidos",
+  "base_de_prueba": "H2",
+  "arquetipo": "clean install y proyecto de prueba generado/compilado correctamente"
+}

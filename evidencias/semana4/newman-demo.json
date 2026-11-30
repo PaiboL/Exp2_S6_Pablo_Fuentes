@@ -1,0 +1,5777 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "fce1263a-149c-4d67-be02-71a6eec9df09",
+        "name": "01 Estado del microservicio",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "estado"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "912cdbbe-fcfb-4625-81e3-30c8f4b7fb79",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"Servicio generado\",()=>pm.expect(pm.response.json().servicio).to.eql(\"ms-biblioteca\"));"
+              ],
+              "_lastExecutionId": "266f921f-d789-41f3-bf5f-9e4442a44091"
+            }
+          }
+        ]
+      },
+      {
+        "id": "bdb88ded-2d2d-4b21-9d45-98526d9fb5bb",
+        "name": "02 GET catálogo",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a7c9f24f-c672-44b7-99cf-f5e983f9eed8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"Catálogo es una lista\",()=>pm.expect(pm.response.json()).to.be.an(\"array\"));"
+              ],
+              "_lastExecutionId": "9902c588-4fb6-4ccd-aab6-c6eed0118edd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "628fbc45-56ee-463e-912d-0ad8f5680daf",
+        "name": "03 POST registrar libro",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "263da41e-57a9-413b-ab27-218f23667f17",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                "pm.test(\"ID y atributos\",()=>{ const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\").and.above(0); pm.expect(b).to.have.all.keys(\"id\",\"titulo\",\"autor\",\"anioPublicacion\",\"genero\"); });",
+                "pm.test(\"Location\",()=>pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/libros/\"+pm.response.json().id));",
+                "if(pm.response.code===201) pm.collectionVariables.set(\"libroId\",pm.response.json().id);"
+              ],
+              "_lastExecutionId": "d17c1228-594a-4634-a43d-186c9499ef0f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3f29154e-db3a-4d3a-a0c6-52ee5304276f",
+        "name": "04 GET por ID creado",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "def1a3db-9ebc-482b-a163-802efa159df3",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"Datos persistidos\",()=>{const b=pm.response.json();pm.expect(b.titulo).to.eql(\"Biblioteca S4 - prueba Postman\");pm.expect(b.anioPublicacion).to.eql(2020);});"
+              ],
+              "_lastExecutionId": "1ebc6197-27e8-4f48-a6ce-1d5794d7e0d8"
+            }
+          }
+        ]
+      },
+      {
+        "id": "0d07e4a3-9fe2-417c-a91f-35e733a69321",
+        "name": "05 PUT modificar libro",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - actualizado\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2021, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "8f0d84d5-843f-40df-b41c-5a16ddf34a5a",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"ID conservado\",()=>pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"libroId\"))));"
+              ],
+              "_lastExecutionId": "0fe5bf57-42a4-44bc-aa60-ed1f1a78e2b2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ee901f88-e9ae-43b0-bbe0-16708d94dfa2",
+        "name": "06 GET comprueba actualización",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "2a4f58e7-ddde-4e40-aa0c-c9d2762a1d76",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"Cambio persistido\",()=>{const b=pm.response.json();pm.expect(b.titulo).to.eql(\"Biblioteca S4 - actualizado\");pm.expect(b.anioPublicacion).to.eql(2021);});"
+              ],
+              "_lastExecutionId": "af0b65b7-918b-43e1-a688-1d1896bdfb30"
+            }
+          }
+        ]
+      },
+      {
+        "id": "67cb174d-f1ca-44e1-a7b6-828b63618bb0",
+        "name": "07 POST rechaza campos vacíos",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4a00de08-3d7b-438a-bda2-790b939dbaff",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });",
+                "pm.test(\"Detalle de validación\",()=>pm.expect(pm.response.json().detalles).to.have.property(\"titulo\"));"
+              ],
+              "_lastExecutionId": "bf2f8ec1-5f51-4e68-8360-e8cc69d51258"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b114a8c0-ce65-45de-af43-ea622de1fe4b",
+        "name": "08 POST rechaza año futuro",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 9999, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "22e0ee50-363d-4c60-a88e-ffe4dd1c29d3",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "e28dd6d8-a510-469e-bb90-0521eea792bb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "8fa20a06-6b2b-4e98-9461-1cd9d32a55c7",
+        "name": "09 POST rechaza año decimal",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020.5, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "facc17fc-55c3-45ab-93dc-23e8804d2dac",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "bceceb30-57ff-42c3-b0d8-6f087b9327dc"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ba73305a-b34c-4876-ae4b-fcf1e121a65a",
+        "name": "10 GET rechaza ID inválido",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "abc"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "0d2de3d9-699d-4394-b5f5-419ac744e0f7",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "793ed5a2-774f-4a56-86b7-9e701c61a61c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a6943b6e-2c42-466b-a1f1-10f806a69841",
+        "name": "11 GET rechaza ID cero",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "0"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "12fec274-aa35-4f70-9194-d212814562e1",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "499d11c6-d3f9-4368-9b14-611a9215fbf9"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c4ba0a3e-f8f4-4cc6-8db6-5908801a393d",
+        "name": "12 PATCH conserva estado 405",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "PATCH"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a2d2b446-67c4-47b8-b3b6-fd4abfd20000",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 405\", () => pm.response.to.have.status(405));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "3eb443ed-dfdb-4358-aca3-fc0840cdebe5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d01f85c8-1e2b-496e-adbf-02bc06898a4c",
+        "name": "13 DELETE libro creado",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "2e95190c-fc3f-46ef-9924-bef6fac710ae",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                "pm.test(\"Sin contenido\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+              ],
+              "_lastExecutionId": "0214b669-7ec9-4b02-8194-07026db9a284"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fa18768f-922f-4566-a361-f04eae2379b7",
+        "name": "14 GET confirma eliminación",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "7747a37f-4451-4f00-b084-7bc90a107bcf",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "8cf4d5c4-8698-4ab5-a703-3d26ce40bde7"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b4b7bc08-e7be-4596-9672-fd078c09105e",
+        "name": "15 PUT inexistente",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "96fd1413-cc69-4be9-a04e-bee8b14aaa25",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "9529fcdc-222d-430f-9ea8-4821862b4cf5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "66c4f2d9-cd9a-4402-9f13-8a0672023b67",
+        "name": "16 DELETE inexistente",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "libros",
+              "{{libroId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "6adc8698-706b-4bf3-ba36-39281d907a35",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+              ],
+              "_lastExecutionId": "cce178e4-0241-4fd7-8215-3a4b9d3200a3"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "",
+        "key": "libroId"
+      }
+    ],
+    "info": {
+      "_postman_id": "c93bc54f-380b-4ad4-8953-c0dcf2e32986",
+      "name": "Biblioteca Semana 4 — CRUD y Builder",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Ejecutar en orden. Crea, verifica, modifica y elimina solamente su libro de prueba. El perfil de BD se configura al iniciar Spring Boot, no desde Postman. Evidencia automática incluida: H2/demo; Oracle requiere ejecución independiente.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "48a57081-95c6-4341-9c56-0f2cf76c0457",
+    "name": "Biblioteca S4 - demo",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:18084",
+        "key": "baseUrl"
+      }
+    ]
+  },
+  "globals": {
+    "id": "1dc125ac-4480-4a54-a3f1-aa9d3544c104",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 34,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 19.875,
+      "responseMin": 4,
+      "responseMax": 121,
+      "responseSd": 31.493798992817613,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1794845818965,
+      "completed": 1794845819483
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 16,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "3b09568a-e5f0-4c46-a661-459e0b2a910e",
+          "httpRequestId": "994b5f1c-53fb-4cfa-85f9-94bb989ce847"
+        },
+        "item": {
+          "id": "fce1263a-149c-4d67-be02-71a6eec9df09",
+          "name": "01 Estado del microservicio",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "estado"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "912cdbbe-fcfb-4625-81e3-30c8f4b7fb79",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Servicio generado\",()=>pm.expect(pm.response.json().servicio).to.eql(\"ms-biblioteca\"));"
+                ],
+                "_lastExecutionId": "266f921f-d789-41f3-bf5f-9e4442a44091"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "estado"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "cc48576e-5c33-4376-b175-2c637a82faf6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "1085e17e-9039-42e4-b5f7-de0d64dfdbcf",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:58 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              83,
+              101,
+              114,
+              118,
+              105,
+              99,
+              105,
+              111,
+              32,
+              97,
+              99,
+              116,
+              105,
+              118,
+              111,
+              34,
+              44,
+              34,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              105,
+              111,
+              34,
+              58,
+              34,
+              109,
+              115,
+              45,
+              98,
+              105,
+              98,
+              108,
+              105,
+              111,
+              116,
+              101,
+              99,
+              97,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 16,
+          "responseSize": 56
+        },
+        "id": "fce1263a-149c-4d67-be02-71a6eec9df09",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Servicio generado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a62a2a1e-c35c-41e0-90b4-c9df224ef9af",
+          "length": 16,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "8788e161-d79a-41b1-94a6-a3968c94eb5c"
+        },
+        "item": {
+          "id": "bdb88ded-2d2d-4b21-9d45-98526d9fb5bb",
+          "name": "02 GET catálogo",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a7c9f24f-c672-44b7-99cf-f5e983f9eed8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Catálogo es una lista\",()=>pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ],
+                "_lastExecutionId": "9902c588-4fb6-4ccd-aab6-c6eed0118edd"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f349c49d-907c-49b2-84e9-e7c7c5a8b5d9",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "de221dd9-351d-4c3e-ace5-ff826c29462b",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              67,
+              105,
+              101,
+              110,
+              32,
+              97,
+              195,
+              177,
+              111,
+              115,
+              32,
+              100,
+              101,
+              32,
+              115,
+              111,
+              108,
+              101,
+              100,
+              97,
+              100,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              71,
+              97,
+              98,
+              114,
+              105,
+              101,
+              108,
+              32,
+              71,
+              97,
+              114,
+              99,
+              195,
+              173,
+              97,
+              32,
+              77,
+              195,
+              161,
+              114,
+              113,
+              117,
+              101,
+              122,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              49,
+              57,
+              54,
+              55,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              76,
+              97,
+              32,
+              99,
+              97,
+              115,
+              97,
+              32,
+              100,
+              101,
+              32,
+              108,
+              111,
+              115,
+              32,
+              101,
+              115,
+              112,
+              195,
+              173,
+              114,
+              105,
+              116,
+              117,
+              115,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              73,
+              115,
+              97,
+              98,
+              101,
+              108,
+              32,
+              65,
+              108,
+              108,
+              101,
+              110,
+              100,
+              101,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              49,
+              57,
+              56,
+              50,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              112,
+              114,
+              105,
+              110,
+              99,
+              105,
+              112,
+              105,
+              116,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              110,
+              116,
+              111,
+              105,
+              110,
+              101,
+              32,
+              100,
+              101,
+              32,
+              83,
+              97,
+              105,
+              110,
+              116,
+              45,
+              69,
+              120,
+              117,
+              112,
+              195,
+              169,
+              114,
+              121,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              49,
+              57,
+              52,
+              51,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              70,
+              195,
+              161,
+              98,
+              117,
+              108,
+              97,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 121,
+          "responseSize": 343
+        },
+        "id": "bdb88ded-2d2d-4b21-9d45-98526d9fb5bb",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Catálogo es una lista",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8e4cc023-8f94-46b1-bff9-bea129b8826b",
+          "length": 16,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "3780b84d-6e0a-4a07-b34a-3d406e03d3ce"
+        },
+        "item": {
+          "id": "628fbc45-56ee-463e-912d-0ad8f5680daf",
+          "name": "03 POST registrar libro",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "263da41e-57a9-413b-ab27-218f23667f17",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"ID y atributos\",()=>{ const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\").and.above(0); pm.expect(b).to.have.all.keys(\"id\",\"titulo\",\"autor\",\"anioPublicacion\",\"genero\"); });",
+                  "pm.test(\"Location\",()=>pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/libros/\"+pm.response.json().id));",
+                  "if(pm.response.code===201) pm.collectionVariables.set(\"libroId\",pm.response.json().id);"
+                ],
+                "_lastExecutionId": "d17c1228-594a-4634-a43d-186c9499ef0f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f9eed8e3-7a38-41b6-9245-25a5bab5da4f",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "117",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "089f2f97-5e70-4efd-ae65-a475ea3711af",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Location",
+              "value": "/api/libros/100"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              66,
+              105,
+              98,
+              108,
+              105,
+              111,
+              116,
+              101,
+              99,
+              97,
+              32,
+              83,
+              52,
+              32,
+              45,
+              32,
+              112,
+              114,
+              117,
+              101,
+              98,
+              97,
+              32,
+              80,
+              111,
+              115,
+              116,
+              109,
+              97,
+              110,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              117,
+              116,
+              111,
+              114,
+              32,
+              100,
+              101,
+              32,
+              112,
+              114,
+              117,
+              101,
+              98,
+              97,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              50,
+              48,
+              50,
+              48,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              69,
+              110,
+              115,
+              97,
+              121,
+              111,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 79,
+          "responseSize": 119
+        },
+        "id": "628fbc45-56ee-463e-912d-0ad8f5680daf",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "ID y atributos",
+            "skipped": false
+          },
+          {
+            "assertion": "Location",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "345788bd-254d-4058-a133-bea7ce82ca56",
+          "length": 16,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "532e5a4d-d33c-4e7d-a725-01c4d0bcbc5c"
+        },
+        "item": {
+          "id": "3f29154e-db3a-4d3a-a0c6-52ee5304276f",
+          "name": "04 GET por ID creado",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "def1a3db-9ebc-482b-a163-802efa159df3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Datos persistidos\",()=>{const b=pm.response.json();pm.expect(b.titulo).to.eql(\"Biblioteca S4 - prueba Postman\");pm.expect(b.anioPublicacion).to.eql(2020);});"
+                ],
+                "_lastExecutionId": "1ebc6197-27e8-4f48-a6ce-1d5794d7e0d8"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d20897a1-c9c2-49b4-b742-804018f7a8f3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "e839b1a9-45c6-48c2-85cb-54c9d0931d36",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              66,
+              105,
+              98,
+              108,
+              105,
+              111,
+              116,
+              101,
+              99,
+              97,
+              32,
+              83,
+              52,
+              32,
+              45,
+              32,
+              112,
+              114,
+              117,
+              101,
+              98,
+              97,
+              32,
+              80,
+              111,
+              115,
+              116,
+              109,
+              97,
+              110,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              117,
+              116,
+              111,
+              114,
+              32,
+              100,
+              101,
+              32,
+              112,
+              114,
+              117,
+              101,
+              98,
+              97,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              50,
+              48,
+              50,
+              48,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              69,
+              110,
+              115,
+              97,
+              121,
+              111,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 12,
+          "responseSize": 119
+        },
+        "id": "3f29154e-db3a-4d3a-a0c6-52ee5304276f",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Datos persistidos",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "3a70b625-70b1-4af2-8eb3-bcfd1ba7df22",
+          "length": 16,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "73ff8960-b6ce-4026-8a5a-a91e5c70751c"
+        },
+        "item": {
+          "id": "0d07e4a3-9fe2-417c-a91f-35e733a69321",
+          "name": "05 PUT modificar libro",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\": \"Biblioteca S4 - actualizado\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2021, \"genero\": \"Ensayo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8f0d84d5-843f-40df-b41c-5a16ddf34a5a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ID conservado\",()=>pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"libroId\"))));"
+                ],
+                "_lastExecutionId": "0fe5bf57-42a4-44bc-aa60-ed1f1a78e2b2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9e2ce8a9-acef-4bc1-855d-6cdaa32adbbe",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "114",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - actualizado\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2021, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "d6c96b46-5e53-41e6-9f68-b443fbc16b73",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              66,
+              105,
+              98,
+              108,
+              105,
+              111,
+              116,
+              101,
+              99,
+              97,
+              32,
+              83,
+              52,
+              32,
+              45,
+              32,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              105,
+              122,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              117,
+              116,
+              111,
+              114,
+              32,
+              100,
+              101,
+              32,
+              112,
+              114,
+              117,
+              101,
+              98,
+              97,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              50,
+              48,
+              50,
+              49,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              69,
+              110,
+              115,
+              97,
+              121,
+              111,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 13,
+          "responseSize": 116
+        },
+        "id": "0d07e4a3-9fe2-417c-a91f-35e733a69321",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "ID conservado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e7228db6-e0c1-4a5b-ba0b-e11afc02ad54",
+          "length": 16,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "e53da8d7-c736-4aa3-a01c-ab564ec5c494"
+        },
+        "item": {
+          "id": "ee901f88-e9ae-43b0-bbe0-16708d94dfa2",
+          "name": "06 GET comprueba actualización",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2a4f58e7-ddde-4e40-aa0c-c9d2762a1d76",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Cambio persistido\",()=>{const b=pm.response.json();pm.expect(b.titulo).to.eql(\"Biblioteca S4 - actualizado\");pm.expect(b.anioPublicacion).to.eql(2021);});"
+                ],
+                "_lastExecutionId": "af0b65b7-918b-43e1-a688-1d1896bdfb30"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f346d86a-fd0c-4120-8d1c-9b40c33fa16c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "527ef30c-0f8c-441d-92a6-3dce8e07b047",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              48,
+              48,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              66,
+              105,
+              98,
+              108,
+              105,
+              111,
+              116,
+              101,
+              99,
+              97,
+              32,
+              83,
+              52,
+              32,
+              45,
+              32,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              105,
+              122,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              117,
+              116,
+              111,
+              114,
+              32,
+              100,
+              101,
+              32,
+              112,
+              114,
+              117,
+              101,
+              98,
+              97,
+              34,
+              44,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              50,
+              48,
+              50,
+              49,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              69,
+              110,
+              115,
+              97,
+              121,
+              111,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 116
+        },
+        "id": "ee901f88-e9ae-43b0-bbe0-16708d94dfa2",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Cambio persistido",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e4f33ca2-1e92-426d-9e37-dab38e247c76",
+          "length": 16,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "f64e9c7d-59a8-4a2d-ae97-7cd19368daec"
+        },
+        "item": {
+          "id": "67cb174d-f1ca-44e1-a7b6-828b63618bb0",
+          "name": "07 POST rechaza campos vacíos",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4a00de08-3d7b-438a-bda2-790b939dbaff",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });",
+                  "pm.test(\"Detalle de validación\",()=>pm.expect(pm.response.json().detalles).to.have.property(\"titulo\"));"
+                ],
+                "_lastExecutionId": "bf2f8ec1-5f51-4e68-8360-e8cc69d51258"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2edf6428-0fd9-4ea5-81f6-ae0ef34f7584",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "2",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "499ee0d8-4e4a-45de-95e9-8cf7b71ba5a0",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              51,
+              49,
+              49,
+              50,
+              51,
+              55,
+              51,
+              57,
+              49,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              48,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              118,
+              105,
+              115,
+              97,
+              32,
+              108,
+              111,
+              115,
+              32,
+              99,
+              97,
+              109,
+              112,
+              111,
+              115,
+              32,
+              100,
+              101,
+              108,
+              32,
+              108,
+              105,
+              98,
+              114,
+              111,
+              46,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              34,
+              97,
+              110,
+              105,
+              111,
+              80,
+              117,
+              98,
+              108,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              109,
+              117,
+              115,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              98,
+              101,
+              32,
+              110,
+              117,
+              108,
+              108,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              117,
+              108,
+              111,
+              34,
+              58,
+              34,
+              109,
+              117,
+              115,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              98,
+              101,
+              32,
+              98,
+              108,
+              97,
+              110,
+              107,
+              34,
+              44,
+              34,
+              103,
+              101,
+              110,
+              101,
+              114,
+              111,
+              34,
+              58,
+              34,
+              109,
+              117,
+              115,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              98,
+              101,
+              32,
+              98,
+              108,
+              97,
+              110,
+              107,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              111,
+              114,
+              34,
+              58,
+              34,
+              109,
+              117,
+              115,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              98,
+              101,
+              32,
+              98,
+              108,
+              97,
+              110,
+              107,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 19,
+          "responseSize": 279
+        },
+        "id": "67cb174d-f1ca-44e1-a7b6-828b63618bb0",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          },
+          {
+            "assertion": "Detalle de validación",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a90cd2b8-a68c-4f1c-bdf1-5b7e70a8ec77",
+          "length": 16,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "52d08ff4-b052-4a85-8016-a1cacc84dc4c"
+        },
+        "item": {
+          "id": "b114a8c0-ce65-45de-af43-ea622de1fe4b",
+          "name": "08 POST rechaza año futuro",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 9999, \"genero\": \"Ensayo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "22e0ee50-363d-4c60-a88e-ffe4dd1c29d3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "e28dd6d8-a510-469e-bb90-0521eea792bb"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "61fa80f6-5454-4c96-bfb5-584e43575a3b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "117",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 9999, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "bc6e700e-656a-41ae-8de9-81b12eeb0db9",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              51,
+              51,
+              53,
+              52,
+              50,
+              52,
+              56,
+              52,
+              55,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              48,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              97,
+              195,
+              177,
+              111,
+              32,
+              110,
+              111,
+              32,
+              112,
+              117,
+              101,
+              100,
+              101,
+              32,
+              115,
+              101,
+              114,
+              32,
+              102,
+              117,
+              116,
+              117,
+              114,
+              111,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 156
+        },
+        "id": "b114a8c0-ce65-45de-af43-ea622de1fe4b",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e76e6088-358d-4bfc-8a05-1afba028fc71",
+          "length": 16,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "c6a7c05e-ca75-48d9-bbef-f1e649aaf8d7"
+        },
+        "item": {
+          "id": "8fa20a06-6b2b-4e98-9461-1cd9d32a55c7",
+          "name": "09 POST rechaza año decimal",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020.5, \"genero\": \"Ensayo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "facc17fc-55c3-45ab-93dc-23e8804d2dac",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "bceceb30-57ff-42c3-b0d8-6f087b9327dc"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "52a7b99b-a0df-4411-8af3-c74e72aa7fae",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "119",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020.5, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "00c9624e-929a-4b75-81ff-edbd50dd847b",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              51,
+              53,
+              51,
+              57,
+              55,
+              57,
+              53,
+              53,
+              53,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              48,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              83,
+              111,
+              108,
+              105,
+              99,
+              105,
+              116,
+              117,
+              100,
+              32,
+              105,
+              110,
+              118,
+              195,
+              161,
+              108,
+              105,
+              100,
+              97,
+              46,
+              32,
+              82,
+              101,
+              118,
+              105,
+              115,
+              97,
+              32,
+              108,
+              97,
+              32,
+              114,
+              117,
+              116,
+              97,
+              44,
+              32,
+              101,
+              108,
+              32,
+              109,
+              195,
+              169,
+              116,
+              111,
+              100,
+              111,
+              32,
+              121,
+              32,
+              108,
+              111,
+              115,
+              32,
+              100,
+              97,
+              116,
+              111,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 189
+        },
+        "id": "8fa20a06-6b2b-4e98-9461-1cd9d32a55c7",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "00471c61-b9a6-4255-b256-1bfdefd05673",
+          "length": 16,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "bfe90530-9f92-4460-9053-7797d3e2a00d"
+        },
+        "item": {
+          "id": "ba73305a-b34c-4876-ae4b-fcf1e121a65a",
+          "name": "10 GET rechaza ID inválido",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "abc"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0d2de3d9-699d-4394-b5f5-419ac744e0f7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "793ed5a2-774f-4a56-86b7-9e701c61a61c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "abc"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "38f6c45f-75d2-4f0b-a96c-2b4e52362778",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "3fcc8141-c5a6-4614-856a-af8b443570bd",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              51,
+              55,
+              48,
+              49,
+              56,
+              57,
+              52,
+              49,
+              50,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              48,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              83,
+              111,
+              108,
+              105,
+              99,
+              105,
+              116,
+              117,
+              100,
+              32,
+              105,
+              110,
+              118,
+              195,
+              161,
+              108,
+              105,
+              100,
+              97,
+              46,
+              32,
+              82,
+              101,
+              118,
+              105,
+              115,
+              97,
+              32,
+              108,
+              97,
+              32,
+              114,
+              117,
+              116,
+              97,
+              44,
+              32,
+              101,
+              108,
+              32,
+              109,
+              195,
+              169,
+              116,
+              111,
+              100,
+              111,
+              32,
+              121,
+              32,
+              108,
+              111,
+              115,
+              32,
+              100,
+              97,
+              116,
+              111,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              47,
+              97,
+              98,
+              99,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 193
+        },
+        "id": "ba73305a-b34c-4876-ae4b-fcf1e121a65a",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "4ff8468d-9b51-4f1c-bdb9-e78f2e949095",
+          "length": 16,
+          "cycles": 1,
+          "position": 10,
+          "iteration": 0,
+          "httpRequestId": "c9e7e16b-c684-4dd8-999c-77ca8750d682"
+        },
+        "item": {
+          "id": "a6943b6e-2c42-466b-a1f1-10f806a69841",
+          "name": "11 GET rechaza ID cero",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "0"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "12fec274-aa35-4f70-9194-d212814562e1",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "499d11c6-d3f9-4368-9b14-611a9215fbf9"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "0"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f962fe46-5c2e-490c-888a-9c5a31219d5c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "4d999594-7c7b-4f70-ad36-8735b1547f98",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              51,
+              56,
+              56,
+              52,
+              55,
+              53,
+              49,
+              54,
+              55,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              48,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              66,
+              97,
+              100,
+              32,
+              82,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              73,
+              68,
+              32,
+              100,
+              101,
+              98,
+              101,
+              32,
+              115,
+              101,
+              114,
+              32,
+              109,
+              97,
+              121,
+              111,
+              114,
+              32,
+              113,
+              117,
+              101,
+              32,
+              99,
+              101,
+              114,
+              111,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              47,
+              48,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 160
+        },
+        "id": "a6943b6e-2c42-466b-a1f1-10f806a69841",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "749de204-3184-43fb-8222-4632141c5bae",
+          "length": 16,
+          "cycles": 1,
+          "position": 11,
+          "iteration": 0,
+          "httpRequestId": "55575f28-70f1-4720-9c0e-208cfba09188"
+        },
+        "item": {
+          "id": "c4ba0a3e-f8f4-4cc6-8db6-5908801a393d",
+          "name": "12 PATCH conserva estado 405",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "PATCH"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a2d2b446-67c4-47b8-b3b6-fd4abfd20000",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "3eb443ed-dfdb-4358-aca3-fc0840cdebe5"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "29759140-e336-4c0f-8203-add407b4aedb",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "0",
+              "system": true
+            }
+          ],
+          "method": "PATCH"
+        },
+        "response": {
+          "id": "cd7d3812-0a31-4fd2-9ede-5bfc33152221",
+          "status": "Method Not Allowed",
+          "code": 405,
+          "header": [
+            {
+              "key": "Allow",
+              "value": "PUT, GET, DELETE"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              52,
+              48,
+              53,
+              51,
+              48,
+              50,
+              54,
+              53,
+              51,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              53,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              77,
+              101,
+              116,
+              104,
+              111,
+              100,
+              32,
+              78,
+              111,
+              116,
+              32,
+              65,
+              108,
+              108,
+              111,
+              119,
+              101,
+              100,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              83,
+              111,
+              108,
+              105,
+              99,
+              105,
+              116,
+              117,
+              100,
+              32,
+              105,
+              110,
+              118,
+              195,
+              161,
+              108,
+              105,
+              100,
+              97,
+              46,
+              32,
+              82,
+              101,
+              118,
+              105,
+              115,
+              97,
+              32,
+              108,
+              97,
+              32,
+              114,
+              117,
+              116,
+              97,
+              44,
+              32,
+              101,
+              108,
+              32,
+              109,
+              195,
+              169,
+              116,
+              111,
+              100,
+              111,
+              32,
+              121,
+              32,
+              108,
+              111,
+              115,
+              32,
+              100,
+              97,
+              116,
+              111,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              47,
+              49,
+              48,
+              48,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 200
+        },
+        "id": "c4ba0a3e-f8f4-4cc6-8db6-5908801a393d",
+        "assertions": [
+          {
+            "assertion": "HTTP 405",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "63c21b72-2bd2-4521-9534-649f1a9e4f4c",
+          "length": 16,
+          "cycles": 1,
+          "position": 12,
+          "iteration": 0,
+          "httpRequestId": "bc759032-f97d-4a9a-8074-1dcd6f9eb4f6"
+        },
+        "item": {
+          "id": "d01f85c8-1e2b-496e-adbf-02bc06898a4c",
+          "name": "13 DELETE libro creado",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2e95190c-fc3f-46ef-9924-bef6fac710ae",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Sin contenido\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+                ],
+                "_lastExecutionId": "0214b669-7ec9-4b02-8194-07026db9a284"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "44d53c87-8c8d-4410-826d-20ec9f5c20ff",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "0b6bcc80-85ed-4b0b-9c8a-b1d001d77e88",
+          "status": "No Content",
+          "code": 204,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 11,
+          "responseSize": 0
+        },
+        "id": "d01f85c8-1e2b-496e-adbf-02bc06898a4c",
+        "assertions": [
+          {
+            "assertion": "HTTP 204",
+            "skipped": false
+          },
+          {
+            "assertion": "Sin contenido",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "5f6669be-dfec-44ec-8e62-275ee634ebef",
+          "length": 16,
+          "cycles": 1,
+          "position": 13,
+          "iteration": 0,
+          "httpRequestId": "32bd89ae-e294-49e6-9396-02025df1db69"
+        },
+        "item": {
+          "id": "fa18768f-922f-4566-a361-f04eae2379b7",
+          "name": "14 GET confirma eliminación",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7747a37f-4451-4f00-b084-7bc90a107bcf",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "8cf4d5c4-8698-4ab5-a703-3d26ce40bde7"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "75953819-3fe0-440d-babd-23ef4cf953b2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "33d24f5d-df9d-4aa6-88c7-15da870b121a",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              52,
+              52,
+              54,
+              53,
+              57,
+              51,
+              55,
+              52,
+              55,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              52,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              76,
+              105,
+              98,
+              114,
+              111,
+              32,
+              110,
+              111,
+              32,
+              101,
+              110,
+              99,
+              111,
+              110,
+              116,
+              114,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              47,
+              49,
+              48,
+              48,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 150
+        },
+        "id": "fa18768f-922f-4566-a361-f04eae2379b7",
+        "assertions": [
+          {
+            "assertion": "HTTP 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "215274fd-70a3-4959-b25b-53373c476192",
+          "length": 16,
+          "cycles": 1,
+          "position": 14,
+          "iteration": 0,
+          "httpRequestId": "db45f3ca-9e69-49f4-8a40-e85cd055f496"
+        },
+        "item": {
+          "id": "b4b7bc08-e7be-4596-9672-fd078c09105e",
+          "name": "15 PUT inexistente",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "96fd1413-cc69-4be9-a04e-bee8b14aaa25",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "9529fcdc-222d-430f-9ea8-4821862b4cf5"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1bddf122-ff3e-4e57-970e-b8e4f87ffb28",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "117",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"titulo\": \"Biblioteca S4 - prueba Postman\", \"autor\": \"Autor de prueba\", \"anioPublicacion\": 2020, \"genero\": \"Ensayo\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "2b97947f-3715-4b95-8939-a720c437ac7f",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              52,
+              54,
+              49,
+              55,
+              56,
+              49,
+              57,
+              52,
+              55,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              52,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              76,
+              105,
+              98,
+              114,
+              111,
+              32,
+              110,
+              111,
+              32,
+              101,
+              110,
+              99,
+              111,
+              110,
+              116,
+              114,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              47,
+              49,
+              48,
+              48,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 150
+        },
+        "id": "b4b7bc08-e7be-4596-9672-fd078c09105e",
+        "assertions": [
+          {
+            "assertion": "HTTP 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "93362363-c555-47f6-87de-63764cd9d3e3",
+          "length": 16,
+          "cycles": 1,
+          "position": 15,
+          "iteration": 0,
+          "httpRequestId": "b3dfcfde-f2da-446b-b567-1d6112926176"
+        },
+        "item": {
+          "id": "66c4f2d9-cd9a-4402-9f13-8a0672023b67",
+          "name": "16 DELETE inexistente",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "libros",
+                "{{libroId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6adc8698-706b-4bf3-ba36-39281d907a35",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Contrato de error Builder\", () => { const e=pm.response.json(); pm.expect(e.status).to.eql(pm.response.code); pm.expect(e).to.have.all.keys(\"timestamp\",\"status\",\"error\",\"mensaje\",\"path\",\"detalles\"); pm.expect(Date.parse(e.timestamp)).to.be.a(\"number\").and.not.NaN; });"
+                ],
+                "_lastExecutionId": "cce178e4-0241-4fd7-8215-3a4b9d3200a3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18084",
+            "path": [
+              "api",
+              "libros",
+              "100"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "11257b67-b711-4dd8-8b54-f5271793e00c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18084",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "020db079-66d9-4ec7-a9f7-923330d85d67",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 16 Nov 2026 16:16:59 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              116,
+              105,
+              109,
+              101,
+              115,
+              116,
+              97,
+              109,
+              112,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              49,
+              45,
+              49,
+              54,
+              84,
+              49,
+              54,
+              58,
+              49,
+              54,
+              58,
+              53,
+              57,
+              46,
+              52,
+              55,
+              54,
+              49,
+              48,
+              49,
+              52,
+              57,
+              54,
+              90,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              52,
+              48,
+              52,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              44,
+              34,
+              109,
+              101,
+              110,
+              115,
+              97,
+              106,
+              101,
+              34,
+              58,
+              34,
+              76,
+              105,
+              98,
+              114,
+              111,
+              32,
+              110,
+              111,
+              32,
+              101,
+              110,
+              99,
+              111,
+              110,
+              116,
+              114,
+              97,
+              100,
+              111,
+              34,
+              44,
+              34,
+              112,
+              97,
+              116,
+              104,
+              34,
+              58,
+              34,
+              47,
+              97,
+              112,
+              105,
+              47,
+              108,
+              105,
+              98,
+              114,
+              111,
+              115,
+              47,
+              49,
+              48,
+              48,
+              34,
+              44,
+              34,
+              100,
+              101,
+              116,
+              97,
+              108,
+              108,
+              101,
+              115,
+              34,
+              58,
+              123,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 150
+        },
+        "id": "66c4f2d9-cd9a-4402-9f13-8a0672023b67",
+        "assertions": [
+          {
+            "assertion": "HTTP 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Contrato de error Builder",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 2496
+    },
+    "failures": [],
+    "error": null
+  }
+}
