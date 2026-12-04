@@ -1,0 +1,128 @@
+{
+  "fecha": "2026-12-04T17:37:30Z",
+  "proyecto": "biblioteca-pablo-fuentes-s7",
+  "servidor": "http://127.0.0.1:9000",
+  "version": "24.12.0.100206",
+  "task": {
+    "id": "0cd63dc4-fa6c-4457-8b57-191f95372d02",
+    "type": "REPORT",
+    "componentId": "442be15b-bb2b-411e-819a-29b39f9758d4",
+    "componentKey": "biblioteca-pablo-fuentes-s7",
+    "componentName": "Biblioteca Pablo Fuentes - S7",
+    "componentQualifier": "TRK",
+    "analysisId": "ad5e466f-3a5a-4cd7-b56e-614834857500",
+    "status": "SUCCESS",
+    "submittedAt": "2026-12-04T14:37:21-0300",
+    "submitterLogin": "admin",
+    "startedAt": "2026-12-04T14:37:21-0300",
+    "executedAt": "2026-12-04T14:37:28-0300",
+    "executionTimeMs": 7017,
+    "hasScannerContext": true,
+    "warningCount": 0,
+    "warnings": [],
+    "infoMessages": []
+  },
+  "metrics": {
+    "component": {
+      "key": "biblioteca-pablo-fuentes-s7",
+      "name": "Biblioteca Pablo Fuentes - S7",
+      "qualifier": "TRK",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "98.5",
+          "bestValue": false
+        },
+        {
+          "metric": "code_smells",
+          "value": "5",
+          "bestValue": false
+        },
+        {
+          "metric": "bugs",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "test_failures",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "45"
+        },
+        {
+          "metric": "uncovered_conditions",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "tests",
+          "value": "72"
+        },
+        {
+          "metric": "branch_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "1",
+          "bestValue": false
+        },
+        {
+          "metric": "vulnerabilities",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "conditions_to_cover",
+          "value": "20"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "97.8",
+          "bestValue": false
+        },
+        {
+          "metric": "skipped_tests",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "test_errors",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    }
+  },
+  "qualityGate": {
+    "projectStatus": {
+      "status": "OK",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_violations",
+          "comparator": "GT",
+          "errorThreshold": "0",
+          "actualValue": "0"
+        }
+      ],
+      "ignoredConditions": false,
+      "period": {
+        "mode": "PREVIOUS_VERSION",
+        "date": "2026-12-04T14:35:30-0300"
+      },
+      "caycStatus": "compliant"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 9
+  },
+  "baseComponent": {
+    "key": "biblioteca-pablo-fuentes-s7",
+    "name": "Biblioteca Pablo Fuentes - S7",
+    "qualifier": "TRK",
+    "measures": []
+  },
+  "components": [
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/app/app.component.html",
+      "name": "app.component.html",
+      "qualifier": "FIL",
+      "path": "src/app/app.component.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/app/app.component.ts",
+      "name": "app.component.ts",
+      "qualifier": "FIL",
+      "path": "src/app/app.component.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "11"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/app/services/biblioteca.facade.ts",
+      "name": "biblioteca.facade.ts",
+      "qualifier": "FIL",
+      "path": "src/app/services/biblioteca.facade.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "21"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/environments/environment.ts",
+      "name": "environment.ts",
+      "qualifier": "FIL",
+      "path": "src/environments/environment.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "1"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/index.html",
+      "name": "index.html",
+      "qualifier": "FIL",
+      "path": "src/index.html",
+      "language": "web",
+      "measures": []
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/app/components/libro-lista.component.ts",
+      "name": "libro-lista.component.ts",
+      "qualifier": "FIL",
+      "path": "src/app/components/libro-lista.component.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "3"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/app/models/libro.ts",
+      "name": "libro.ts",
+      "qualifier": "FIL",
+      "path": "src/app/models/libro.ts",
+      "language": "ts",
+      "measures": []
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/app/services/libros-api.service.ts",
+      "name": "libros-api.service.ts",
+      "qualifier": "FIL",
+      "path": "src/app/services/libros-api.service.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "8"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "0",
+          "bestValue": true
+        }
+      ]
+    },
+    {
+      "key": "biblioteca-pablo-fuentes-s7:src/main.ts",
+      "name": "main.ts",
+      "qualifier": "FIL",
+      "path": "src/main.ts",
+      "language": "ts",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "0.0",
+          "bestValue": false
+        },
+        {
+          "metric": "line_coverage",
+          "value": "0.0",
+          "bestValue": false
+        },
+        {
+          "metric": "lines_to_cover",
+          "value": "1"
+        },
+        {
+          "metric": "uncovered_lines",
+          "value": "1",
+          "bestValue": false
+        }
+      ]
+    }
+  ]
+}

@@ -21,3 +21,8 @@ historial-desarrollo.bundle
 
 # Dependencias locales, incluidos enlaces simbólicos
 node_modules
+
+coverage/
+.scannerwork/
+__pycache__/
+frontend/reports/

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testExecutions version="1">
+<file path="src/app/app.component.spec.ts">
+<testCase name="acepta autor en su longitud máxima" duration="68">
+</testCase>
+<testCase name="rechaza genero: vacío" duration="5">
+</testCase>
+<testCase name="rechaza año -1" duration="5">
+</testCase>
+<testCase name="rechaza autor: espacios" duration="4">
+</testCase>
+<testCase name="cancelar el diálogo no llama a eliminar" duration="6">
+</testCase>
+<testCase name="rechaza autor: exceso" duration="4">
+</testCase>
+<testCase name="acepta genero en su longitud máxima" duration="4">
+</testCase>
+<testCase name="rechaza años futuros" duration="6">
+</testCase>
+<testCase name="rechaza año 2020.5" duration="4">
+</testCase>
+<testCase name="rechaza genero: espacios" duration="3">
+</testCase>
+<testCase name="cancelar edición limpia estado y validaciones" duration="4">
+</testCase>
+<testCase name="rechaza año 0" duration="4">
+</testCase>
+<testCase name="rechaza genero: exceso" duration="2">
+</testCase>
+<testCase name="eliminar otro libro conserva el formulario en edición" duration="3">
+</testCase>
+<testCase name="tolera que el campo no esté en el documento al preparar la edición" duration="8">
+</testCase>
+<testCase name="rechaza titulo: espacios" duration="4">
+</testCase>
+<testCase name="edita solamente con el libro confirmado y enfoca el título" duration="5">
+</testCase>
+<testCase name="confirmar sin selección no elimina" duration="4">
+</testCase>
+<testCase name="recorta textos y espera confirmación antes de limpiar el formulario" duration="4">
+</testCase>
+<testCase name="confirmar elimina el libro y cancela su edición" duration="3">
+</testCase>
+<testCase name="acepta ambos límites del año" duration="3">
+</testCase>
+<testCase name="acepta titulo en su longitud máxima" duration="2">
+</testCase>
+<testCase name="marca campos inválidos y no guarda" duration="3">
+</testCase>
+<testCase name="rechaza autor: vacío" duration="2">
+</testCase>
+<testCase name="presenta error, éxito y progreso; bloquea controles durante la carga" duration="3">
+</testCase>
+<testCase name="rechaza titulo: exceso" duration="2">
+</testCase>
+<testCase name="convierte el ID de búsqueda y consulta desde el formulario" duration="2">
+</testCase>
+<testCase name="rechaza búsqueda inválida: &quot;0&quot;" duration="3">
+</testCase>
+<testCase name="carga el catálogo al iniciar" duration="2">
+</testCase>
+<testCase name="rechaza búsqueda inválida: &quot;abc&quot;" duration="3">
+</testCase>
+<testCase name="rechaza titulo: vacío" duration="2">
+</testCase>
+<testCase name="propaga las acciones del listado" duration="3">
+</testCase>
+<testCase name="muestra y cierra el detalle seleccionado" duration="2">
+</testCase>
+<testCase name="rechaza búsqueda inválida: &quot;-1&quot;" duration="2">
+</testCase>
+<testCase name="actualiza el catálogo al pulsar Actualizar" duration="3">
+</testCase>
+<testCase name="rechaza búsqueda inválida: &quot;1.5&quot;" duration="2">
+</testCase>
+<testCase name="rechaza búsqueda inválida: &quot;&quot;" duration="3">
+</testCase>
+</file>
+<file path="src/app/components/libro-lista.component.spec.ts">
+<testCase name="emite eliminar con el dato del registro seleccionado" duration="2">
+</testCase>
+<testCase name="emite editar con el dato del registro seleccionado" duration="1">
+</testCase>
+<testCase name="deshabilita las tres acciones durante una solicitud" duration="1">
+</testCase>
+<testCase name="informa un catálogo vacío" duration="1">
+</testCase>
+<testCase name="actualiza las filas al recibir un nuevo catálogo" duration="1">
+</testCase>
+<testCase name="emite ver con el dato del registro seleccionado" duration="1">
+</testCase>
+<testCase name="presenta los cinco atributos del libro" duration="2">
+</testCase>
+</file>
+<file path="src/app/services/biblioteca.facade.spec.ts">
+<testCase name="traduce error 404, termina carga y conserva catálogo" duration="1">
+</testCase>
+<testCase name="traduce error 400, termina carga y conserva catálogo" duration="1">
+</testCase>
+<testCase name="no altera datos ni ejecuta callback al fallar guardar con ID null" duration="0">
+</testCase>
+<testCase name="traduce error 500, termina carga y conserva catálogo" duration="1">
+</testCase>
+<testCase name="elimina del catálogo y cierra el detalle correspondiente" duration="1">
+</testCase>
+<testCase name="activa carga hasta recibir el catálogo y limpia mensajes anteriores" duration="1">
+</testCase>
+<testCase name="editar un libro no reemplaza el detalle de otro" duration="0">
+</testCase>
+<testCase name="conserva el detalle de otro libro al eliminar" duration="1">
+</testCase>
+<testCase name="traduce error 0, termina carga y conserva catálogo" duration="1">
+</testCase>
+<testCase name="permite eliminar cuando no hay detalle seleccionado" duration="0">
+</testCase>
+<testCase name="inicia sin datos, mensajes ni solicitudes" duration="1">
+</testCase>
+<testCase name="entrega el libro confirmado al callback de edición" duration="1">
+</testCase>
+<testCase name="eliminación fallida conserva catálogo y detalle" duration="1">
+</testCase>
+<testCase name="consulta fallida no invoca callback ni mantiene un detalle obsoleto" duration="0">
+</testCase>
+<testCase name="no altera datos ni ejecuta callback al fallar guardar con ID 10" duration="1">
+</testCase>
+<testCase name="actualiza catálogo y detalle con la respuesta del servidor, conservando otros libros" duration="1">
+</testCase>
+<testCase name="reemplaza el catálogo y acepta una lista vacía" duration="0">
+</testCase>
+<testCase name="permite reintentar después de una falla y limpia el error" duration="0">
+</testCase>
+<testCase name="crea con el ID devuelto por la API y conserva el catálogo existente" duration="0">
+</testCase>
+<testCase name="borra el detalle anterior mientras consulta y selecciona la respuesta" duration="1">
+</testCase>
+</file>
+<file path="src/app/services/libros-api.service.spec.ts">
+<testCase name="Facade conserva los datos cuando falla la eliminación" duration="2">
+</testCase>
+<testCase name="Facade agrega la respuesta confirmada por el backend" duration="1">
+</testCase>
+<testCase name="Facade informa 404 y finaliza la carga" duration="0">
+</testCase>
+<testCase name="GET consulta por ID" duration="1">
+</testCase>
+<testCase name="POST envía los cuatro campos sin ID" duration="1">
+</testCase>
+<testCase name="PUT mantiene el ID en la URL" duration="0">
+</testCase>
+<testCase name="DELETE acepta una respuesta sin contenido" duration="0">
+</testCase>
+<testCase name="GET lista los libros" duration="1">
+</testCase>
+</file>
+</testExecutions>

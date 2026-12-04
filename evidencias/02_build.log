@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> biblioteca-angular@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+main-DTVB5BOJ.js      | main          | 193.43 kB |                53.04 kB
+polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB
+styles-IMBT7ZUN.css   | styles        |   4.39 kB |                 1.29 kB
+
+                      | Initial total | 232.40 kB |                65.67 kB
+
+Application bundle generation complete. [1.957 seconds] - 2026-12-04T17:29:52.473Z
+
+Output location: /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/dist/biblioteca
+

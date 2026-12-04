@@ -1,0 +1,251 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> biblioteca-angular@1.0.0 verify:sonar
+> node scripts/verificar-sonar.cjs -Dsonar.scanner.skipJreProvisioning=true -Dsonar.nodejs.executable=/workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> biblioteca-angular@1.0.0 test:coverage
+> ng test --watch=false --browsers=ChromeHeadless --code-coverage
+
+❯ Building...
+✔ Building...
+Initial chunk files                               | Names                                          |  Raw size
+chunk-FNGO3PZA.js                                 | -                                              |   2.27 MB | 
+polyfills.js                                      | polyfills                                      |   1.04 MB | 
+spec-app-app.component.spec.js                    | spec-app-app.component.spec                    | 289.05 kB | 
+chunk-X5VJ5OME.js                                 | -                                              | 189.96 kB | 
+chunk-ZBCLF3DJ.js                                 | -                                              | 156.75 kB | 
+jasmine-cleanup-1.js                              | jasmine-cleanup-1                              |  67.20 kB | 
+test_main.js                                      | test_main                                      |  60.00 kB | 
+chunk-T7HVEKWA.js                                 | -                                              |  17.34 kB | 
+spec-app-services-libros-api.service.spec.js      | spec-app-services-libros-api.service.spec      |  14.46 kB | 
+spec-app-services-biblioteca.facade.spec.js       | spec-app-services-biblioteca.facade.spec       |   7.47 kB | 
+styles.css                                        | styles                                         |   5.78 kB | 
+chunk-GWAXAU44.js                                 | -                                              |   5.32 kB | 
+spec-app-components-libro-lista.component.spec.js | spec-app-components-libro-lista.component.spec |   2.99 kB | 
+chunk-3FMBEB3S.js                                 | -                                              |   2.13 kB | 
+jasmine-cleanup-0.js                              | jasmine-cleanup-0                              | 519 bytes | 
+
+                                                  | Initial total                                  |   4.13 MB
+
+Application bundle generation complete. [1.088 seconds] - 2026-12-04T17:37:10.366Z
+
+04 12 2026 14:37:10.486:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+04 12 2026 14:37:10.487:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+04 12 2026 14:37:10.490:INFO [launcher]: Starting browser ChromeHeadless
+04 12 2026 14:37:10.566:INFO [Chrome Headless 138.0.7204.0 (Linux 0.0.0)]: Connected on socket sFIMl6KPAA4HOqkDAAAA with id 22461544
+Chrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 0 of 72[32m SUCCESS[39m (0 secs / 0 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 1 of 72[32m SUCCESS[39m (0 secs / 0.068 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 2 of 72[32m SUCCESS[39m (0 secs / 0.073 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 3 of 72[32m SUCCESS[39m (0 secs / 0.078 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 4 of 72[32m SUCCESS[39m (0 secs / 0.082 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 5 of 72[32m SUCCESS[39m (0 secs / 0.088 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 6 of 72[32m SUCCESS[39m (0 secs / 0.092 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 7 of 72[32m SUCCESS[39m (0 secs / 0.096 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 8 of 72[32m SUCCESS[39m (0 secs / 0.102 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 9 of 72[32m SUCCESS[39m (0 secs / 0.106 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 10 of 72[32m SUCCESS[39m (0 secs / 0.109 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 11 of 72[32m SUCCESS[39m (0 secs / 0.113 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 12 of 72[32m SUCCESS[39m (0 secs / 0.117 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 13 of 72[32m SUCCESS[39m (0 secs / 0.119 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 14 of 72[32m SUCCESS[39m (0 secs / 0.122 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 15 of 72[32m SUCCESS[39m (0 secs / 0.13 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 16 of 72[32m SUCCESS[39m (0 secs / 0.134 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 17 of 72[32m SUCCESS[39m (0 secs / 0.139 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 18 of 72[32m SUCCESS[39m (0 secs / 0.143 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 19 of 72[32m SUCCESS[39m (0 secs / 0.147 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 20 of 72[32m SUCCESS[39m (0 secs / 0.15 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 21 of 72[32m SUCCESS[39m (0 secs / 0.153 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 22 of 72[32m SUCCESS[39m (0 secs / 0.155 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 23 of 72[32m SUCCESS[39m (0 secs / 0.158 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 24 of 72[32m SUCCESS[39m (0 secs / 0.16 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 25 of 72[32m SUCCESS[39m (0 secs / 0.163 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 26 of 72[32m SUCCESS[39m (0 secs / 0.165 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 27 of 72[32m SUCCESS[39m (0 secs / 0.167 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 28 of 72[32m SUCCESS[39m (0 secs / 0.17 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 29 of 72[32m SUCCESS[39m (0 secs / 0.172 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 30 of 72[32m SUCCESS[39m (0 secs / 0.175 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 31 of 72[32m SUCCESS[39m (0 secs / 0.177 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 32 of 72[32m SUCCESS[39m (0 secs / 0.18 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 33 of 72[32m SUCCESS[39m (0 secs / 0.182 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 34 of 72[32m SUCCESS[39m (0 secs / 0.184 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 35 of 72[32m SUCCESS[39m (0 secs / 0.187 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 36 of 72[32m SUCCESS[39m (0 secs / 0.189 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 37 of 72[32m SUCCESS[39m (0 secs / 0.192 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 38 of 72[32m SUCCESS[39m (0 secs / 0.194 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 39 of 72[32m SUCCESS[39m (0 secs / 0.195 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 40 of 72[32m SUCCESS[39m (0 secs / 0.196 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 41 of 72[32m SUCCESS[39m (0 secs / 0.197 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 42 of 72[32m SUCCESS[39m (0 secs / 0.198 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 43 of 72[32m SUCCESS[39m (0 secs / 0.199 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 44 of 72[32m SUCCESS[39m (0 secs / 0.201 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 45 of 72[32m SUCCESS[39m (0 secs / 0.202 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 46 of 72[32m SUCCESS[39m (0 secs / 0.203 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 47 of 72[32m SUCCESS[39m (0 secs / 0.203 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 48 of 72[32m SUCCESS[39m (0 secs / 0.204 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 49 of 72[32m SUCCESS[39m (0 secs / 0.205 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 50 of 72[32m SUCCESS[39m (0 secs / 0.206 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 51 of 72[32m SUCCESS[39m (0 secs / 0.206 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 52 of 72[32m SUCCESS[39m (0 secs / 0.207 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 53 of 72[32m SUCCESS[39m (0 secs / 0.208 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 54 of 72[32m SUCCESS[39m (0 secs / 0.208 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 55 of 72[32m SUCCESS[39m (0 secs / 0.209 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 56 of 72[32m SUCCESS[39m (0 secs / 0.21 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 57 of 72[32m SUCCESS[39m (0 secs / 0.211 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 58 of 72[32m SUCCESS[39m (0 secs / 0.211 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 59 of 72[32m SUCCESS[39m (0 secs / 0.212 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 60 of 72[32m SUCCESS[39m (0 secs / 0.213 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 61 of 72[32m SUCCESS[39m (0 secs / 0.213 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 62 of 72[32m SUCCESS[39m (0 secs / 0.213 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 63 of 72[32m SUCCESS[39m (0 secs / 0.213 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 64 of 72[32m SUCCESS[39m (0 secs / 0.214 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 65 of 72[32m SUCCESS[39m (0 secs / 0.216 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 66 of 72[32m SUCCESS[39m (0 secs / 0.217 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 67 of 72[32m SUCCESS[39m (0 secs / 0.217 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 68 of 72[32m SUCCESS[39m (0 secs / 0.218 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 69 of 72[32m SUCCESS[39m (0 secs / 0.219 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 70 of 72[32m SUCCESS[39m (0 secs / 0.219 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 71 of 72[32m SUCCESS[39m (0 secs / 0.219 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 72 of 72[32m SUCCESS[39m (0 secs / 0.22 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 72 of 72[32m SUCCESS[39m (0.236 secs / 0.22 secs)
+[32mTOTAL: 72 SUCCESS[39m
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 83/83 )
+Branches     : 100% ( 20/20 )
+Functions    : 100% ( 28/28 )
+Lines        : 100% ( 44/44 )
+================================================================================
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> biblioteca-angular@1.0.0 sonar
+> sonar-scanner-npm -Dsonar.scanner.skipJreProvisioning=true -Dsonar.nodejs.executable=/workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node
+
+[INFO]  Bootstrapper: Retrieving info from "package.json" file
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://127.0.0.1:9000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 24.12.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Trying to find java
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13.1 Debian (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=59ms
+[INFO]  ScannerEngine: Server id: 147B411E-AaJCH7vZkYksuknmHYNq
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=27ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=25ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=6ms
+[INFO]  ScannerEngine: Project key: biblioteca-pablo-fuentes-s7
+[INFO]  ScannerEngine: Base dir: /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend
+[INFO]  ScannerEngine: Working dir: /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/.scannerwork
+[INFO]  ScannerEngine: Load project settings for component key: 'biblioteca-pablo-fuentes-s7'
+[INFO]  ScannerEngine: Load project settings for component key: 'biblioteca-pablo-fuentes-s7' (done) | time=63ms
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=107ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=3663ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache | time=30ms
+[INFO]  ScannerEngine: Preprocessing files...
+[INFO]  ScannerEngine: 3 languages detected in 14 preprocessed files
+[INFO]  ScannerEngine: 14 files ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 0 files ignored because of scm ignore settings
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=4ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=36ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: **/*.spec.ts, **/*.spec.ts
+[INFO]  ScannerEngine:   Included tests: **/*.spec.ts
+[INFO]  ScannerEngine: 13 files indexed
+[INFO]  ScannerEngine: Quality profile for ts: Sonar way
+[INFO]  ScannerEngine: Quality profile for web: Sonar way
+[INFO]  ScannerEngine: ------------- Run sensors on module Biblioteca Pablo Fuentes - S7
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=39ms
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco]
+[INFO]  ScannerEngine: 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO]  ScannerEngine: No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco] (done) | time=1ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=19ms
+[INFO]  ScannerEngine: Sensor HTML [web]
+[INFO]  ScannerEngine: Sensor HTML [web] (done) | time=65ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript analysis [javascript]
+[INFO]  ScannerEngine: 'sonar.nodejs.executable' is set. Skipping embedded Node.js runtime deployment.
+[INFO]  ScannerEngine: Using Node.js executable /workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node from property sonar.nodejs.executable.
+[INFO]  ScannerEngine: Memory configuration: OS (9967 MB), Node.js (2096 MB).
+[WARN]  ScannerEngine: Access to the multi-values/property set property 'sonar.javascript.file.suffixes' should be made using 'getStringArray' method. The SonarQube plugin using this property should be updated.
+[WARN]  ScannerEngine: Access to the multi-values/property set property 'sonar.typescript.file.suffixes' should be made using 'getStringArray' method. The SonarQube plugin using this property should be updated.
+[INFO]  ScannerEngine: Found 1 tsconfig.json file(s): [/workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/tsconfig.json]
+[INFO]  ScannerEngine: Creating TypeScript program
+[INFO]  ScannerEngine: TypeScript configuration file /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/tsconfig.json
+[INFO]  ScannerEngine: 11 source files to be analyzed
+[INFO]  ScannerEngine: Starting analysis with current program
+[INFO]  ScannerEngine: Analyzed 11 file(s) with current program
+[INFO]  ScannerEngine: 11/11 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 11
+[INFO]  ScannerEngine: Miss the cache for 11 out of 11: ANALYSIS_MODE_INELIGIBLE [11/11]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript analysis [javascript] (done) | time=3919ms
+[INFO]  ScannerEngine: Sensor JavaScript inside HTML analysis [javascript]
+[INFO]  ScannerEngine: 2 source files to be analyzed
+[INFO]  ScannerEngine: 2/2 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 2
+[INFO]  ScannerEngine: Miss the cache for 2 out of 2: ANALYSIS_MODE_INELIGIBLE [2/2]
+[INFO]  ScannerEngine: Sensor JavaScript inside HTML analysis [javascript] (done) | time=20ms
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript]
+[INFO]  ScannerEngine: 2 source files to be analyzed
+[INFO]  ScannerEngine: 2/2 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript] (done) | time=35ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript]
+[INFO]  ScannerEngine: Analysing [/workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/coverage/biblioteca/lcov.info]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=6ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=35ms
+[INFO]  ScannerEngine: Sensor Generic Test Executions Report
+[INFO]  ScannerEngine: Parsing /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/reports/sonar-test-execution.xml
+[INFO]  ScannerEngine: Imported test execution data for 4 files
+[INFO]  ScannerEngine: Sensor Generic Test Executions Report (done) | time=10ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 9
+[INFO]  ScannerEngine: Using 9 threads for analysis.
+[INFO]  ScannerEngine: Using git CLI to retrieve untracked files
+[INFO]  ScannerEngine: Analyzing language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO]  ScannerEngine: 13 source files to be analyzed
+[INFO]  ScannerEngine: 13/13 source files have been analyzed
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=192ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=1ms
+[INFO]  ScannerEngine: SCM Publisher SCM provider for this project is: git
+[INFO]  ScannerEngine: SCM Publisher 3 source files to be analyzed
+[INFO]  ScannerEngine: SCM Publisher 3/3 source files have been analyzed (done) | time=148ms
+[INFO]  ScannerEngine: CPD Executor 5 files had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 4 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=4ms
+[INFO]  ScannerEngine: SCM revision ID '19cdf5b1e1f3584d7252f1db74bf6477643c3a5e'
+[INFO]  ScannerEngine: Analysis report generated in 47ms, dir size=283.8 kB
+[INFO]  ScannerEngine: Analysis report compressed in 14ms, zip size=66.1 kB
+[INFO]  ScannerEngine: Analysis report uploaded in 107ms
+[INFO]  ScannerEngine: ANALYSIS SUCCESSFUL, you can find the results at: http://127.0.0.1:9000/dashboard?id=biblioteca-pablo-fuentes-s7
+[INFO]  ScannerEngine: Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO]  ScannerEngine: More about the report processing at http://127.0.0.1:9000/api/ce/task?id=0cd63dc4-fa6c-4457-8b57-191f95372d02
+[INFO]  ScannerEngine: Analysis total time: 9.461 s
+[INFO]  ScannerEngine: SonarScanner Engine completed successfully
+Cobertura global SonarQube: 98.5 %. Pruebas importadas: 72
+Quality Gate: OK (se conserva el resultado íntegro).

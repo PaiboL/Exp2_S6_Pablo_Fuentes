@@ -1,76 +1,81 @@
-# Biblioteca integrada de Semana 6
+# Biblioteca — pruebas unitarias S7
 
-Pablo Fuentes · DSY2205 · Experiencia 3 Semana 6
+Pablo Fuentes, DSY2205, Experiencia 3 Semana 7.
 
-Integra el frontend Angular de Semana 3 con el microservicio `ms-biblioteca` generado mediante el arquetipo propio de Semana 4. Mantiene ID, título, autor, año de publicación y género, junto con las cinco operaciones REST.
+Continuación de la biblioteca S6. Se conserva el código funcional de Angular, el microservicio, el arquetipo Maven y Oracle. Esta entrega agrega pruebas y configuración de cobertura; no reconstruye la aplicación.
 
-Git directo: https://github.com/PaiboL/Exp2_S6_Pablo_Fuentes/tree/entrega-dsy2205-s6
+Git directo: https://github.com/PaiboL/Exp2_S6_Pablo_Fuentes/tree/entrega-dsy2205-s7
 
-El repositorio remoto conserva otras actividades en main. Abrir la rama completa del enlace anterior. El ZIP de esta actividad se llama `Exp3_S6_Pablo_Fuentes.zip`.
+## Ejecutar las pruebas
 
-## Ejecutar en Windows con Docker Desktop
-
-1. Extraer el ZIP. Iniciar Docker Desktop con contenedores Linux.
-2. Abrir PowerShell en la carpeta que contiene `compose.yaml`.
-3. Generar claves locales: `powershell -ExecutionPolicy Bypass -File scripts/configurar.ps1`. Alternativa: `python scripts/configurar.py`.
-4. Validar: `docker compose config --quiet`.
-5. Ejecutar: `docker compose up --build -d --wait --wait-timeout 600`.
-6. Abrir http://localhost:8080. Consultar `docker compose ps` si aún no responde.
-7. Importar `postman/Biblioteca_S6.postman_collection.json` y `postman/Integracion_local.postman_environment.json` en Postman. Ejecutar en orden.
-
-La primera descarga de Oracle puede tardar varios minutos. La aplicación permite registrar, consultar, editar y eliminar. El ID lo asigna el backend. Para detener conservando datos: `docker compose down`. No agregar `-v`: eliminaría el volumen de la base de datos.
-
-## Qué se comprobó
-
-- Compilación del backend y 18 pruebas Java aprobadas con H2.
-- Compilación Angular y 8 pruebas Jasmine aprobadas.
-- 16 solicitudes y 34 aserciones Postman/Newman aprobadas mediante HTTP.
-- 13 comprobaciones de navegador: CRUD real, recarga, errores, cancelación y adaptación a 375, 768 y 1280 px.
-- Instalación del arquetipo y generación/compilación de su proyecto de prueba.
-
-El entorno de preparación no dispone de motor Docker. Por eso no se declara ejecución de contenedores ni conexión real Oracle: esas comprobaciones permanecen pendientes. H2 no reemplaza la evidencia Oracle. Los archivos en `evidencias/semana4` son antecedentes; los logs numerados de la raíz de `evidencias` corresponden a esta actividad.
-
-## Completar la comprobación Oracle
-
-Con Python, Node.js y Docker Desktop disponibles:
+Requisitos: Node.js 22.12 o superior compatible con Angular 20.3 (22 LTS recomendado), npm y Google Chrome instalado.
 
 ```powershell
-python -m pip install -r qa/requirements.txt
-npm ci --prefix qa
-python scripts/verificar_oracle.py
+cd frontend
+npm ci
+npm run test:coverage
+npm run build
 ```
 
-El script construye e inicia la solución, comprueba CRUD mediante HTTP y SQL directo, reinicia Oracle para verificar persistencia y ejecuta Postman/Newman. Solo elimina el libro que crea para la prueba; la colección hace lo mismo con su propio registro. Guarda resultados reales en `evidencias/oracle` y falla si no se cumple una comprobación. El script todavía no fue ejecutado contra Oracle durante la preparación.
+Si Chrome no se detecta, define `CHROME_BIN` con la ruta de su ejecutable. `npm run test:coverage` falla cuando cualquiera de las cuatro métricas globales de Karma baja del 80 %. Las pruebas usan HttpTestingController y dobles de los servicios: no requieren Oracle ni el microservicio encendido.
 
-Después, repetir el CRUD desde la interfaz y conservar evidencia de Network, Docker y SQL. Ver pasos en `documentacion/01_Ejecucion_y_evidencia.md`.
+Resultados generados:
 
-## Organización
+- `frontend/coverage/biblioteca/index.html`: informe HTML.
+- `frontend/coverage/biblioteca/lcov.info`: cobertura para SonarQube.
+- `frontend/coverage/biblioteca/coverage-summary.json`: métricas Karma.
+- `frontend/reports/sonar-test-execution.xml`: resultados de las pruebas para SonarQube.
 
-| Carpeta | Contenido |
-|---|---|
-| frontend | Angular de Semana 3 con patrón Facade, HttpClient y formularios reactivos |
-| ms-biblioteca | Microservicio generado en Semana 4, Builder y disponibilidad de la base |
-| base-biblioteca y biblioteca-archetype | Base y arquetipo original reproducible |
-| distribucion | Arquetipo Maven empaquetado para el ZIP |
-| database y docker | SQL Oracle e inicialización del contenedor |
-| postman y qa | Pruebas del contrato y de integración visual |
-| documentacion | Informe, instrucciones y texto para el AVA |
-| antecedentes | Documentación histórica y huellas de los archivos originales |
+## Analizar en SonarQube local
 
-`compose.yaml` utiliza Oracle local persistente. `compose.oracle.yaml` permite usar un Oracle existente, incluso Cloud, configurando las variables localmente. `compose.demo.yaml` usa H2 en memoria exclusivamente para práctica. No mezclar los tres archivos como overrides.
-
-## Alcance de las instrucciones
-
-La introducción general menciona la sumativa 2, pero las instrucciones específicas exigen la biblioteca de Semanas 3 y 4. Se sigue ese caso específico. El estudiante confirmó el 30 de noviembre de 2026 que el docente admite Docker Desktop local también en Semana 6. No se afirma un despliegue cloud. Esta formativa no solicita video Kaltura.
-
-## Git y continuidad
-
-El historial local proviene del commit S4 `f7bdeb694e5a485ac0bcf3309a083d001d92330b`; el frontend proviene de S3 `d47338234550bf9a4874a9ad56a86afc5899c78c`. Se trabaja en `feature/integracion-s6` y se conserva el historial en `historial-desarrollo.bundle`, incluido en el ZIP. Los commits remotos son de publicación y pueden tener identificadores distintos.
+1. Iniciar SonarQube en http://localhost:9000.
+2. Crear un proyecto local con clave `biblioteca-pablo-fuentes-s7`.
+3. Generar un token con permiso para ejecutar el análisis de ese proyecto.
+4. Desde `frontend`, ejecutar:
 
 ```powershell
-git clone --branch entrega-dsy2205-s6 https://github.com/PaiboL/Exp2_S6_Pablo_Fuentes.git biblioteca-s6
-# Para consultar el historial de construcción incluido en el ZIP:
+$env:SONAR_HOST_URL = 'http://localhost:9000'
+$env:SONAR_TOKEN = Read-Host 'Token de tu SonarQube local'
+npm run verify:sonar
+Remove-Item Env:SONAR_TOKEN
+```
+
+El verificador vuelve a ejecutar las pruebas, envía LCOV y resultados, espera el procesamiento de SonarQube y consulta sus métricas. Falla si la cobertura global es menor a 80 %, no se importaron pruebas o existen pruebas fallidas. También conserva el Quality Gate real, que puede incluir criterios adicionales a la cobertura de esta actividad.
+
+Abrir http://localhost:9000/dashboard?id=biblioteca-pablo-fuentes-s7 y revisar Overall Code / Código general. Detalles de instalación y diagnóstico en `documentacion/01_Ejecucion_SonarQube.md`.
+
+## Resultados obtenidos
+
+72 pruebas aprobadas. SonarQube registra 98,5 % de cobertura global (97,8 % de líneas y 100 % de condiciones); Quality Gate OK. Se conservan cinco observaciones de mantenibilidad, con 0 bugs y 0 vulnerabilidades detectadas. Las capturas de la interfaz y las respuestas de la API están en evidencias/sonarqube.
+
+El ZIP incluye el informe Word, las capturas y el arquetipo compilado. El repositorio conserva los fuentes, configuraciones y evidencias.
+
+## Evidencias y alcance
+
+Las evidencias S7 están en la raíz de `evidencias`, `evidencias/cobertura` y `evidencias/sonarqube`. Los antecedentes S6 y S4 están separados en `evidencias/semana6`, `evidencias/semana4` y `antecedentes`.
+
+Se pasó de 8 a 72 pruebas. Se comprueban contratos HTTP, estados de carga, respuestas exitosas, errores 0/400/404/500, validaciones, callbacks de edición, confirmación de eliminación y eventos del listado. La aplicación conserva sus funcionalidades S6. `evidencias/03_continuidad.json` contiene las huellas y confirma que el código de producción del frontend no cambió.
+
+Karma instrumenta componentes, servicios y environment importados por las pruebas. No se excluyen componentes o servicios de cobertura. SonarQube analiza todo `src`, separa únicamente `*.spec.ts` como pruebas e incluye el arranque `main.ts` en su cálculo global. Por eso su porcentaje puede diferir del de Karma. Cobertura alta no significa ausencia de defectos ni sustituye pruebas de integración con Oracle.
+
+El anuncio del docente acepta Karma/Jasmine o Vitest. Se mantiene Karma/Jasmine de S6; no se migra Angular por esta actividad. No se exige video Kaltura.
+
+## Archivos incluidos
+
+- Frontend modificado, pruebas y configuraciones SonarQube/Karma.
+- Microservicio, base y arquetipo Maven, JAR del arquetipo en el ZIP.
+- SQL Oracle y configuración Docker de S6.
+- Informe S7, resultados reales y pasos reproducibles.
+- Historial Git local en `historial-desarrollo.bundle` (ZIP).
+
+Para ejecutar la aplicación integrada, consultar `antecedentes/README_S6.md`. El trabajo S7 no vuelve a certificar Docker ni Oracle; sus antecedentes de S6 se conservan con su alcance original.
+
+## Git
+
+La rama remota `entrega-dsy2205-s7` continúa la publicación de S6 en el mismo repositorio. El nombre histórico del repositorio incluye S6; el enlace directo selecciona S7. Se trabaja localmente en `feature/pruebas-s7` y se integra en main. El ZIP incluye el historial de construcción; el commit remoto corresponde a la publicación.
+
+```powershell
+git clone --branch entrega-dsy2205-s7 https://github.com/PaiboL/Exp2_S6_Pablo_Fuentes.git biblioteca-s7
+# Historial local incluido en el ZIP:
 git clone historial-desarrollo.bundle historial-local
 ```
-
-Las credenciales y los wallets no se incluyen. La API del ejercicio no tiene autenticación; los puertos Docker se enlazan a 127.0.0.1 para la práctica local.

@@ -1,0 +1,139 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> biblioteca-angular@1.0.0 sonar
+> sonar-scanner-npm -Dsonar.scanner.skipJreProvisioning=true -Dsonar.nodejs.executable=/workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node
+
+[INFO]  Bootstrapper: Retrieving info from "package.json" file
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://127.0.0.1:9000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 24.12.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Trying to find java
+[INFO]  Bootstrapper: No Cache found for SonarScanner Engine
+[INFO]  Bootstrapper: Download starting...
+[INFO]  Bootstrapper: Download complete
+[INFO]  Bootstrapper: Downloaded SonarScanner Engine to /home/agent/.sonar/cache/1d1657eba37bc01a7d3e6c857a59e390b4f0634e66e0406149c43363935080d4/sonar-scanner-engine-shaded-24.12.0.100206-all.jar
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13.1 Debian (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=56ms
+[INFO]  ScannerEngine: Server id: 147B411E-AaJCH7vZkYksuknmHYNq
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=22ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=147ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=6ms
+[INFO]  ScannerEngine: Project key: biblioteca-pablo-fuentes-s7
+[INFO]  ScannerEngine: Base dir: /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend
+[INFO]  ScannerEngine: Working dir: /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/.scannerwork
+[INFO]  ScannerEngine: Load project settings for component key: 'biblioteca-pablo-fuentes-s7'
+[INFO]  ScannerEngine: Load project settings for component key: 'biblioteca-pablo-fuentes-s7' (done) | time=15ms
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=46ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=2839ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache (404) | time=17ms
+[INFO]  ScannerEngine: Preprocessing files...
+[INFO]  ScannerEngine: 3 languages detected in 14 preprocessed files
+[INFO]  ScannerEngine: 14 files ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 0 files ignored because of scm ignore settings
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=281ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=16ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: **/*.spec.ts, **/*.spec.ts
+[INFO]  ScannerEngine:   Included tests: **/*.spec.ts
+[INFO]  ScannerEngine: 13 files indexed
+[INFO]  ScannerEngine: Quality profile for ts: Sonar way
+[INFO]  ScannerEngine: Quality profile for web: Sonar way
+[INFO]  ScannerEngine: ------------- Run sensors on module Biblioteca Pablo Fuentes - S7
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=21ms
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco]
+[INFO]  ScannerEngine: 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO]  ScannerEngine: No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco] (done) | time=1ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=12ms
+[INFO]  ScannerEngine: Sensor HTML [web]
+[INFO]  ScannerEngine: Sensor HTML [web] (done) | time=65ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript analysis [javascript]
+[INFO]  ScannerEngine: 'sonar.nodejs.executable' is set. Skipping embedded Node.js runtime deployment.
+[INFO]  ScannerEngine: Using Node.js executable /workspace/scratch/466cd3ba77a9/.qa/node22/node_modules/node/bin/node from property sonar.nodejs.executable.
+[INFO]  ScannerEngine: Memory configuration: OS (9967 MB), Node.js (2096 MB).
+[WARN]  ScannerEngine: Access to the multi-values/property set property 'sonar.javascript.file.suffixes' should be made using 'getStringArray' method. The SonarQube plugin using this property should be updated.
+[WARN]  ScannerEngine: Access to the multi-values/property set property 'sonar.typescript.file.suffixes' should be made using 'getStringArray' method. The SonarQube plugin using this property should be updated.
+[INFO]  ScannerEngine: Found 1 tsconfig.json file(s): [/workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/tsconfig.json]
+[INFO]  ScannerEngine: Creating TypeScript program
+[INFO]  ScannerEngine: TypeScript configuration file /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/tsconfig.json
+[INFO]  ScannerEngine: 11 source files to be analyzed
+[INFO]  ScannerEngine: Starting analysis with current program
+[INFO]  ScannerEngine: Analyzed 11 file(s) with current program
+[INFO]  ScannerEngine: 11/11 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 11
+[INFO]  ScannerEngine: Miss the cache for 11 out of 11: ANALYSIS_MODE_INELIGIBLE [11/11]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript analysis [javascript] (done) | time=2917ms
+[INFO]  ScannerEngine: Sensor JavaScript inside HTML analysis [javascript]
+[INFO]  ScannerEngine: 2 source files to be analyzed
+[INFO]  ScannerEngine: 2/2 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 2
+[INFO]  ScannerEngine: Miss the cache for 2 out of 2: ANALYSIS_MODE_INELIGIBLE [2/2]
+[INFO]  ScannerEngine: Sensor JavaScript inside HTML analysis [javascript] (done) | time=19ms
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript]
+[INFO]  ScannerEngine: 2 source files to be analyzed
+[INFO]  ScannerEngine: 2/2 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript] (done) | time=36ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript]
+[INFO]  ScannerEngine: Analysing [/workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/coverage/biblioteca/lcov.info]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=6ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=34ms
+[INFO]  ScannerEngine: Sensor Generic Test Executions Report
+[INFO]  ScannerEngine: Parsing /workspace/scratch/466cd3ba77a9/Exp3_S7_Pablo_Fuentes/frontend/reports/sonar-test-execution.xml
+[INFO]  ScannerEngine: Imported test execution data for 4 files
+[INFO]  ScannerEngine: Sensor Generic Test Executions Report (done) | time=11ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 9
+[INFO]  ScannerEngine: Using 9 threads for analysis.
+[INFO]  ScannerEngine: Using git CLI to retrieve untracked files
+[INFO]  ScannerEngine: Analyzing language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO]  ScannerEngine: 13 source files to be analyzed
+[INFO]  ScannerEngine: 13/13 source files have been analyzed
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=229ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=1ms
+[INFO]  ScannerEngine: SCM Publisher SCM provider for this project is: git
+[INFO]  ScannerEngine: SCM Publisher 13 source files to be analyzed
+[INFO]  ScannerEngine: SCM Publisher 10/13 source files have been analyzed (done) | time=156ms
+[WARN]  ScannerEngine: Missing blame information for the following files:
+[WARN]  ScannerEngine:   * src/app/services/biblioteca.facade.spec.ts
+[WARN]  ScannerEngine:   * src/app/app.component.spec.ts
+[WARN]  ScannerEngine:   * src/app/components/libro-lista.component.spec.ts
+[WARN]  ScannerEngine: This may lead to missing/broken features in SonarQube
+[INFO]  ScannerEngine: CPD Executor 5 files had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 4 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=3ms
+[INFO]  ScannerEngine: SCM revision ID '7047b1620ef2e98e42d75ed9d09e89ef6f3dc4a2'
+[INFO]  ScannerEngine: Analysis report generated in 46ms, dir size=284.5 kB
+[INFO]  ScannerEngine: Analysis report compressed in 13ms, zip size=66.5 kB
+[INFO]  ScannerEngine: Analysis report uploaded in 101ms
+[INFO]  ScannerEngine: ANALYSIS SUCCESSFUL, you can find the results at: http://127.0.0.1:9000/dashboard?id=biblioteca-pablo-fuentes-s7
+[INFO]  ScannerEngine: Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO]  ScannerEngine: More about the report processing at http://127.0.0.1:9000/api/ce/task?id=32395c24-cd2f-4393-9064-d164259effbc
+[INFO]  ScannerEngine: Analysis total time: 7.652 s
+[INFO]  ScannerEngine: SonarScanner Engine completed successfully

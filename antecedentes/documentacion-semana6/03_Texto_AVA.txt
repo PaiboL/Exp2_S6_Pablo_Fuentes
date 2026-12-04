@@ -1,0 +1,12 @@
+Pablo Fuentes
+Desarrollo Full Stack III DSY2205
+Experiencia 3 Semana 6
+Integrando el FrontEnd con el BackEnd de nuestras aplicaciones
+
+Archivo: Exp3_S6_Pablo_Fuentes.zip
+Repositorio Git directo:
+https://github.com/PaiboL/Exp2_S6_Pablo_Fuentes/tree/entrega-dsy2205-s6
+
+La entrega integra el frontend de biblioteca de Semana 3 con el microservicio generado mediante el arquetipo propio de Semana 4. Incluye código, arquetipo, SQL Oracle, Docker Compose, Postman, pruebas y documentación.
+
+Antes de enviar: ejecutar y comprobar Docker con Oracle, añadir las evidencias obtenidas y verificar el acceso al enlace Git. Las pruebas incluidas de backend, Postman y navegador se realizaron con H2; no acreditan Oracle. Esta formativa no exige video Kaltura en las instrucciones proporcionadas.

@@ -1,0 +1,52 @@
+[
+  {
+    "archivo": "frontend/src/styles.css",
+    "sin_cambios": true,
+    "sha256": "8fcedf240cdaee00212455ca67da0d7f1900b7a11ebf5ede1a193ad4e28afa24"
+  },
+  {
+    "archivo": "frontend/src/index.html",
+    "sin_cambios": true,
+    "sha256": "97c473fe1f02c7cf5c295b906af6383d5f90612d556b1eea9709631b334dc89a"
+  },
+  {
+    "archivo": "frontend/src/main.ts",
+    "sin_cambios": true,
+    "sha256": "c54f73c02a0ea8315c8c325c41026300102af8b8745a9c723fdd0c730df24d82"
+  },
+  {
+    "archivo": "frontend/src/app/app.component.html",
+    "sin_cambios": true,
+    "sha256": "3850b706768a9f3e5fc77a0ed82268a1a4a7c6c10210568b9a3e7d07d194fd3e"
+  },
+  {
+    "archivo": "frontend/src/app/app.component.ts",
+    "sin_cambios": true,
+    "sha256": "b6ec2bd8d7b74bf0f89dfe13d098a0c00c8e4909c251f20f3ecd338bfc1150bb"
+  },
+  {
+    "archivo": "frontend/src/environments/environment.ts",
+    "sin_cambios": true,
+    "sha256": "ea8ae9ab5f91ae7740cca0ed11cfffa758de8960e0e3335d5b5684edf27d0eaf"
+  },
+  {
+    "archivo": "frontend/src/app/models/libro.ts",
+    "sin_cambios": true,
+    "sha256": "449cb134a48326007a249657cc9fcb1fab7e65198f80a4846aac69cd7543c61f"
+  },
+  {
+    "archivo": "frontend/src/app/services/biblioteca.facade.ts",
+    "sin_cambios": true,
+    "sha256": "ffa5753fad728bd12cc3f41a93741c120f7243823545ece55103826ee6841cc2"
+  },
+  {
+    "archivo": "frontend/src/app/services/libros-api.service.ts",
+    "sin_cambios": true,
+    "sha256": "97653e99063e3f66e0b14a00bccc6539b06657fa15e05644be411c4c276ed80b"
+  },
+  {
+    "archivo": "frontend/src/app/components/libro-lista.component.ts",
+    "sin_cambios": true,
+    "sha256": "eaaf4a0fa49855dd17e48834d06672f362954b2d6d0479db976a840e53aa2908"
+  }
+]

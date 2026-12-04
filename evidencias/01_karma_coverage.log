@@ -1,0 +1,115 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> biblioteca-angular@1.0.0 test:coverage
+> ng test --watch=false --browsers=ChromeHeadless --code-coverage --browsers=ChromeHeadlessNoSandbox
+
+Option 'browsers' has been specified multiple times. The value 'ChromeHeadlessNoSandbox' will be used.
+❯ Building...
+✔ Building...
+Initial chunk files                               | Names                                          |  Raw size
+chunk-FNGO3PZA.js                                 | -                                              |   2.27 MB | 
+polyfills.js                                      | polyfills                                      |   1.04 MB | 
+spec-app-app.component.spec.js                    | spec-app-app.component.spec                    | 289.05 kB | 
+chunk-X5VJ5OME.js                                 | -                                              | 189.96 kB | 
+chunk-ZBCLF3DJ.js                                 | -                                              | 156.75 kB | 
+jasmine-cleanup-1.js                              | jasmine-cleanup-1                              |  67.20 kB | 
+test_main.js                                      | test_main                                      |  60.00 kB | 
+chunk-T7HVEKWA.js                                 | -                                              |  17.34 kB | 
+spec-app-services-libros-api.service.spec.js      | spec-app-services-libros-api.service.spec      |  14.46 kB | 
+spec-app-services-biblioteca.facade.spec.js       | spec-app-services-biblioteca.facade.spec       |   7.47 kB | 
+styles.css                                        | styles                                         |   5.78 kB | 
+chunk-GWAXAU44.js                                 | -                                              |   5.32 kB | 
+spec-app-components-libro-lista.component.spec.js | spec-app-components-libro-lista.component.spec |   2.99 kB | 
+chunk-3FMBEB3S.js                                 | -                                              |   2.13 kB | 
+jasmine-cleanup-0.js                              | jasmine-cleanup-0                              | 519 bytes | 
+
+                                                  | Initial total                                  |   4.13 MB
+
+Application bundle generation complete. [1.969 seconds] - 2026-12-04T17:31:10.451Z
+
+04 12 2026 14:31:10.561:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+04 12 2026 14:31:10.562:INFO [launcher]: Launching browsers ChromeHeadlessNoSandbox with concurrency unlimited
+04 12 2026 14:31:10.564:INFO [launcher]: Starting browser ChromeHeadless
+04 12 2026 14:31:10.687:INFO [Chrome Headless 138.0.7204.0 (Linux 0.0.0)]: Connected on socket puZWe4I9HJ7XN6tBAAAA with id 89940027
+Chrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 0 of 72[32m SUCCESS[39m (0 secs / 0 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 1 of 72[32m SUCCESS[39m (0 secs / 0.088 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 2 of 72[32m SUCCESS[39m (0 secs / 0.094 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 3 of 72[32m SUCCESS[39m (0 secs / 0.099 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 4 of 72[32m SUCCESS[39m (0 secs / 0.103 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 5 of 72[32m SUCCESS[39m (0 secs / 0.109 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 6 of 72[32m SUCCESS[39m (0 secs / 0.112 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 7 of 72[32m SUCCESS[39m (0 secs / 0.117 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 8 of 72[32m SUCCESS[39m (0 secs / 0.122 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 9 of 72[32m SUCCESS[39m (0 secs / 0.126 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 10 of 72[32m SUCCESS[39m (0 secs / 0.136 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 11 of 72[32m SUCCESS[39m (0 secs / 0.14 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 12 of 72[32m SUCCESS[39m (0 secs / 0.144 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 13 of 72[32m SUCCESS[39m (0 secs / 0.147 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 14 of 72[32m SUCCESS[39m (0 secs / 0.15 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 15 of 72[32m SUCCESS[39m (0 secs / 0.153 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 16 of 72[32m SUCCESS[39m (0 secs / 0.156 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 17 of 72[32m SUCCESS[39m (0 secs / 0.162 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 18 of 72[32m SUCCESS[39m (0 secs / 0.165 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 19 of 72[32m SUCCESS[39m (0 secs / 0.169 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 20 of 72[32m SUCCESS[39m (0 secs / 0.172 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 21 of 72[32m SUCCESS[39m (0 secs / 0.175 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 22 of 72[32m SUCCESS[39m (0 secs / 0.177 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 23 of 72[32m SUCCESS[39m (0 secs / 0.179 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 24 of 72[32m SUCCESS[39m (0 secs / 0.182 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 25 of 72[32m SUCCESS[39m (0 secs / 0.184 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 26 of 72[32m SUCCESS[39m (0 secs / 0.187 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 27 of 72[32m SUCCESS[39m (0 secs / 0.189 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 28 of 72[32m SUCCESS[39m (0 secs / 0.192 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 29 of 72[32m SUCCESS[39m (0 secs / 0.194 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 30 of 72[32m SUCCESS[39m (0 secs / 0.197 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 31 of 72[32m SUCCESS[39m (0 secs / 0.199 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 32 of 72[32m SUCCESS[39m (0 secs / 0.202 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 33 of 72[32m SUCCESS[39m (0 secs / 0.205 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 34 of 72[32m SUCCESS[39m (0 secs / 0.207 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 35 of 72[32m SUCCESS[39m (0 secs / 0.21 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 36 of 72[32m SUCCESS[39m (0 secs / 0.213 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 37 of 72[32m SUCCESS[39m (0 secs / 0.215 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 38 of 72[32m SUCCESS[39m (0 secs / 0.216 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 39 of 72[32m SUCCESS[39m (0 secs / 0.217 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 40 of 72[32m SUCCESS[39m (0 secs / 0.218 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 41 of 72[32m SUCCESS[39m (0 secs / 0.219 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 42 of 72[32m SUCCESS[39m (0 secs / 0.22 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 43 of 72[32m SUCCESS[39m (0 secs / 0.222 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 44 of 72[32m SUCCESS[39m (0 secs / 0.223 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 45 of 72[32m SUCCESS[39m (0 secs / 0.229 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 46 of 72[32m SUCCESS[39m (0 secs / 0.229 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 47 of 72[32m SUCCESS[39m (0 secs / 0.23 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 48 of 72[32m SUCCESS[39m (0 secs / 0.231 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 49 of 72[32m SUCCESS[39m (0 secs / 0.232 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 50 of 72[32m SUCCESS[39m (0 secs / 0.233 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 51 of 72[32m SUCCESS[39m (0 secs / 0.233 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 52 of 72[32m SUCCESS[39m (0 secs / 0.234 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 53 of 72[32m SUCCESS[39m (0 secs / 0.234 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 54 of 72[32m SUCCESS[39m (0 secs / 0.234 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 55 of 72[32m SUCCESS[39m (0 secs / 0.235 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 56 of 72[32m SUCCESS[39m (0 secs / 0.235 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 57 of 72[32m SUCCESS[39m (0 secs / 0.236 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 58 of 72[32m SUCCESS[39m (0 secs / 0.236 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 59 of 72[32m SUCCESS[39m (0 secs / 0.236 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 60 of 72[32m SUCCESS[39m (0 secs / 0.237 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 61 of 72[32m SUCCESS[39m (0 secs / 0.238 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 62 of 72[32m SUCCESS[39m (0 secs / 0.239 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 63 of 72[32m SUCCESS[39m (0 secs / 0.239 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 64 of 72[32m SUCCESS[39m (0 secs / 0.24 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 65 of 72[32m SUCCESS[39m (0 secs / 0.242 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 66 of 72[32m SUCCESS[39m (0 secs / 0.243 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 67 of 72[32m SUCCESS[39m (0 secs / 0.243 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 68 of 72[32m SUCCESS[39m (0 secs / 0.243 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 69 of 72[32m SUCCESS[39m (0 secs / 0.244 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 70 of 72[32m SUCCESS[39m (0 secs / 0.244 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 71 of 72[32m SUCCESS[39m (0 secs / 0.244 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 72 of 72[32m SUCCESS[39m (0 secs / 0.245 secs)
+[1A[2KChrome Headless 138.0.7204.0 (Linux 0.0.0): Executed 72 of 72[32m SUCCESS[39m (0.262 secs / 0.245 secs)
+[32mTOTAL: 72 SUCCESS[39m
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 83/83 )
+Branches     : 100% ( 20/20 )
+Functions    : 100% ( 28/28 )
+Lines        : 100% ( 44/44 )
+================================================================================
